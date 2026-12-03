@@ -1,34 +1,41 @@
-# 안전 규칙
+# Safety
 
-## CUBRID 프로세스
+## CUBRID processes
 
-- cub_server, cub_master, csql 등은 kill/pkill 로 죽이지 않는다. `cubrid server stop <db>`, `cubrid service stop` 으로 내린다.
-- start/stop 출력을 파이프로 받지 않는다. 데몬이 파이프를 물고 있어 셸이 끝나지 않는다.
-  - `cubrid server start <db> > file 2>&1 < /dev/null &` 로 띄우고 `csql -u dba <db> -c "select 1"` 이 붙을 때까지 2초 간격으로 확인한다.
-  - stop 도 같은 방식으로 띄우고 `pgrep -f "cub_server <db>"` 로 확인한다.
-- 서버를 올렸으면 끝날 때 반드시 내리고 확인한다.
-- 테스트용 서버는 전용 설치본, 전용 `CUBRID_DATABASES`, 전용 포트로 띄워 다른 세션의 서버와 섞이지 않게 한다.
+- Never kill/pkill cub_server, cub_master, csql and the like. Stop with `cubrid server stop <db>` or `cubrid service stop`.
+- Do not pipe start/stop output: the daemon holds the pipe and the shell never returns.
+  - Start with `cubrid server start <db> > file 2>&1 < /dev/null &`, then poll `csql -u dba <db> -c "select 1"` every 2 seconds until it connects.
+  - Stop the same way and confirm with `pgrep -f "cub_server <db>"`.
+- A server you started must be stopped and confirmed at the end.
+- Test servers use their own install, their own `CUBRID_DATABASES` and their own ports, so they never mix with other sessions' servers.
 
 ## CTP
 
-- CTP `shell/init_path/init.sh` 의 `init`, `finish` 에 `pkill cub` 가 있어 사용자의 모든 CUBRID 프로세스를 죽인다.
-- shell TC 는 이 두 줄을 막은 전용 CTP 사본으로만 돌린다. 새 CTP 사본은 먼저 pkill/kill 을 검사한다.
+- CTP `shell/init_path/init.sh` runs `pkill cub` in `init` and `finish`, killing all of the user's CUBRID processes.
+- Run shell TCs only with a dedicated CTP copy with those two lines disabled. Check any new CTP copy for pkill/kill first.
 
-## 삭제
+## Deleting
 
-- 지금 작업의 산출물만 지운다. 다른 이슈의 임시 폴더나 DB 는 목록과 크기를 보여 주고 사용자가 고른 것만 지운다.
-- 지우기 전 그 경로에서 도는 서버를 cubrid 유틸리티로 내린다.
+- The server is shared. When the disk fills, admins delete files by last-used date. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
+- Pure temp files (run outputs, scratch scripts, throwaway DBs): delete without asking.
+- Things that may still be needed (measurement env or worktree of a PR under review): do not delete. Explain why it may be needed and ask for approval.
+- Delete only the current task's artifacts. For other issues' folders or DBs, show a list with sizes and delete only what the user picks.
+- Stop servers running from a path with cubrid utilities before deleting it.
 
-## 커밋과 게시
+## Commits and posting
 
-- 코드 수정 후 diff 요약을 보여 주고 사용자가 커밋하라고 한 뒤에만 커밋한다. 리뷰 반영, 주석 정리 같은 작은 변경도 같다.
-- push 전에 잘못 커밋했으면 `git reset --soft HEAD~1` 로 되돌릴 수 있다고 알린다.
-- 초안(코멘트, 본문)을 사용자가 검토하는 중이면 그 흐름의 뒤 단계(커밋, push, 게시)를 멈추고 답을 기다린다.
-- CI `/run` 코멘트도 외부 게시이므로 먼저 묻는다.
+- After a code change, show a diff summary and wait. When the user says "반영": commit, push, and update the PR title and body to match. Small changes (review fixes, comment cleanup) too.
+- Opening a new PR: only when the user asks, as a draft by default. After that, "반영" keeps it updated.
+- Never merge. Squash merge title and body are drafts for the user.
+- If a wrong commit is not pushed yet, mention it can be undone with `git reset --soft HEAD~1`.
+- While the user is reviewing a draft (comment, body), hold the later steps (commit, push, post) and wait.
+- A CI `/run` comment is outward posting too: ask first.
 
-## 빌드
+## Builds
 
-- 빌드는 사용자가 트리거한다. 필요하면 "release 빌드 필요합니다" 처럼 알리고 기다린다.
-- 코드를 바꾸지 않았으면 빌드하지 않는다.
-- 성능 측정은 release 로 한다. release 는 assert 가 빠지므로 제어 흐름을 바꾼 변경은 커밋 전 debug 빌드로 한 번 돌린다.
-- `./build.sh` 는 target 을 명시한다(생략하면 `all` 이 설치 경로를 지운다). `build.sh install` 은 실행 트리(`$CUBRID`)를 갱신하지 않을 수 있으니, 검증 전 바이너리 버전 문자열로 반영을 확인한다.
+- Build yourself when a test needs it, in the background (`run_in_background`), and say which mode and why. No code change, no build.
+- Main clone: install into `$CUBRID` (`~/CUBRID`); overwriting it is fine. Follow `~/make_build_demodb.sh` if present (run with `bash`): `cubrid service stop` if the master runs, `./build.sh -t 64 -m <mode> -g ninja -p $CUBRID build`, then recreate demodb. Then check the binary's version string.
+- Worktrees (PR review base/head, release lines): each gets its own `-p <prefix>` and `CUBRID_DATABASES`, never `$CUBRID`.
+- If a build fails for an environment reason (missing tool, Perl module) or would take over another session's server, ask the user.
+- Measure performance on release. Release compiles asserts out, so run control-flow changes once on a debug build before committing.
+- Always pass a target to `./build.sh` (omitting it runs `all`, which wipes the install path). `build.sh install` may not update the runtime tree (`$CUBRID`); check the binary's version string before verifying.

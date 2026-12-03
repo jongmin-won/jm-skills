@@ -6,7 +6,6 @@ mkdir -p "$HOME/.claude/skills"
 LINE="@$KIT/CLAUDE.md"
 touch "$HOME/.claude/CLAUDE.md"
 grep -qxF "$LINE" "$HOME/.claude/CLAUDE.md" || printf '\n%s\n' "$LINE" >> "$HOME/.claude/CLAUDE.md"
-[ -f "$KIT/local/servers.md" ] || cp "$KIT/local/servers.example.md" "$KIT/local/servers.md"
 for d in "$KIT"/skills/*/; do
   [ -f "$d/SKILL.md" ] || continue
   n="$(basename "$d")"

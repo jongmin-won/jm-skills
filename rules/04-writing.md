@@ -1,25 +1,37 @@
-# 글쓰기
+# Writing
 
-## 코드 주석
+## Code comments
 
-- 정말 필요하거나 코드만 봐서는 알 수 없는 곳에만 짧게 단다. 긴 설명은 PR 라인 코멘트로 남긴다.
-- `--`, `;`, `:` 로 절을 이어 붙이지 않는다. 완결된 짧은 문장으로 나누거나 and 로 잇는다.
-- 새로 쓰는 주석에 이슈 번호(`CBRD-xxxxx:`)를 넣지 않는다. 기존 주석의 이슈 참조는 지우지 않는다.
-- 용어: `pick` 대신 `select`, `tier`·`dispatch` 같은 말 대신 하는 일을 쓴다. 약어 대신 전체 단어.
+- Only where truly needed or not evident from the code, and short. Long explanations go to PR line comments.
+- Do not join clauses with `--`, `;` or `:`. Split into short complete sentences or join with "and".
+- No issue numbers (`CBRD-xxxxx:`) in new comments. Do not remove existing issue references.
+- Words: `select`, not `pick`; say what it does instead of words like `tier` or `dispatch`. Full words, not abbreviations.
 
-## PR 본문
+## PR body
 
-- 엔진 PR 템플릿: Jira 링크, `### Purpose`, `### Implementation`, `### Remarks`.
-- 본문 끝에 "🤖 Generated with Claude Code" 줄을 넣지 않는다. 커밋의 Co-Authored-By 는 둔다.
-- PR 제목은 `[CBRD-xxxxx] 설명` 형식.
+- Engine PR template: Jira link, `### Purpose`, `### Implementation`, `### Remarks`.
+- No "🤖 Generated with Claude Code" line at the end. Keep Co-Authored-By in commits.
+- PR title `[CBRD-xxxxx] description`.
 
 ## Jira
 
-- 본문과 코멘트는 Jira 위키 마크업(`h2.`, `||표||`, `{code:sql}`, `{noformat}`, `{{코드}}`)으로 쓴다.
-- 비교·조사 코멘트는 결과 → 테스트 결과 → 재현 쿼리 순서.
-- 측정하지 않고 추론한 내용은 추론이라고 밝힌다.
+- Body and comments in Jira wiki markup (`h2.`, `||table||`, `{code:sql}`, `{noformat}`, `{{code}}`), Korean.
+- Comparison/investigation comments: 결과 → 테스트 결과 → 재현 쿼리.
+- Mark inferred (unmeasured) content as inference.
 
-## 사용자에게 보고
+## Reporting to the user
 
-- 결론을 먼저, 근거는 표로. 확인한 것과 추론한 것을 구분한다.
-- 수정, 실행, 검증 결과는 실제로 본 것만 쓴다. 건너뛴 검증은 이유와 함께 적는다.
+- Bugs found in verification or review: SQL repro before explanation.
+  1. One-line symptom.
+  2. SQL that runs as is (setup, statement, `-- PR:` actual, `-- 기대:` expected, develop result if relevant, build mode and conf).
+  3. Walk the code one logic step at a time: location (`file:line`), the code, what the repro values do at that step. Do not explain the whole cause up front; pause per step so the user can look and ask.
+  - If SQL cannot reproduce it (race, crash, internal state), say so and give the closest observable (probe log, gdb backtrace, csql output).
+- Conclusion first, evidence in tables. Separate what was checked from what was inferred.
+- Report only results actually observed. List skipped checks with reasons.
+
+## Bugs found along the way
+
+Applies to bugs found while working an issue or reviewing, not the issue itself.
+1. Report SQL-first as above.
+2. Judge the origin: caused by the current change / legacy also in upstream develop / regression from another PR (name the commit).
+3. Caused by the current change: fix it here. Otherwise do not fix; record it in `MD/<KEY>/found.md` (or the review report) and offer a Jira draft. Once registered it is a new issue for `cubrid-issue` step 1.

@@ -1,20 +1,16 @@
-# 리뷰
+# Review
 
-## 엔진 PR 리뷰 (요청이 오면 묻지 않고 진행)
+## Engine PR review (on request, proceed without asking)
 
-1. 대상 파악: `gh pr view/diff <PR>`, Jira 본문, PR 의 기존 코멘트(봇과 사람)를 먼저 읽어 중복을 피한다.
-2. 기준점은 PR 의 merge-base 다. 고정된 오래된 설치본은 기준으로 쓰지 않는다.
-   - PR head 와 merge-base 각각 worktree 를 만들고 빌드는 사용자에게 요청한다.
-3. 에이전트를 관점별로 병렬 실행한다.
-   - 재현 에이전트: 실제 csql 로 결함을 재현한다. 에이전트마다 고유 DB 이름과 전용 `CUBRID_DATABASES`.
-   - 코드 리뷰 에이전트 여러 개: 동작 동등성, 에러 경로와 자원, 쿼리·권한 의미, TC answer 변경 타당성 등.
-   - 봇(greptile 등) 지적은 재현으로 맞음/틀림을 따로 판정한다.
-4. 보고 순서: ① SQL 로 재현한 결함(스크립트, 출력) ② 코드상 의심(재현 못 함, 근거 `file:line`).
-5. 게시와 approve 는 사용자 승인 뒤에만.
+1. Scope: `gh pr view/diff <PR>`, the Jira issue, and the PR's existing comments (bots and people) first, to avoid duplicates.
+2. Baseline is the PR's merge-base, never an old fixed install. Worktrees for head and merge-base, each built with its own prefix (build rules).
+3. Run agents per lens in parallel: a repro agent (real csql, own DB name and `CUBRID_DATABASES`), code review agents (behavior equivalence, error paths and resources, query/privilege semantics, TC answer changes), and a verdict on each bot finding (right / wrong / unreproduced).
+4. Report `MD/<YYYYMMDD>/review_pr<N>.md`: (1) defects reproduced in SQL (2) code-level suspicions, "소스 분석, 미재현" (3) bot verdicts (4) legacy defects also on base.
+5. Posting and approve only after user approval.
 
-## 라인 코멘트 형식
+## Line comment format
 
-지적 하나에 코멘트 하나. 리뷰 본문은 비우거나 한 줄.
+One finding per comment. Review body empty or one line. Korean.
 
 ```
 ## [결함] <무엇이 잘못되는지 한 문장>
@@ -29,35 +25,46 @@
 ​```
 
 ### 원인
-<file:line 과 짧은 설명>
+<sha 고정 blob 링크와 짧은 설명>
 ```
 
-- 라벨: `[결함]`, `[설계]`, `[코드 품질]`, `[사실 오류]`, `[질문]`. 차단 여부가 애매하면 "비차단" 을 적는다.
-- 재현 못 한 지적은 "소스 분석, 미재현" 이라고 밝힌다.
-- 재현 표는 develop 해시와 PR 해시를 나란히, 빌드 모드와 conf 를 적는다.
-- `**[1]** ... **[10]**` 처럼 번호를 나열하지 않는다.
+- Labels: `[결함]` (reproduced only), `[제안]`, `[질문]` (give the options), `[코드 품질]` (2–3 lines). If blocking is unclear, write "비차단".
+- Repro is copy-paste runnable from the csql connect line. Head and base hashes side by side, with build mode and conf.
+- No numbered lists like `**[1]** ... **[10]**`.
 
-## 리뷰 반영 답글
+## Replies when applying review
 
-- "<커밋>에서 수정했습니다." + 무엇을 바꿨는지 1~2줄. 다시 고쳤으면 "다시 수정했습니다", 앞 수정이 부족했던 이유는 괄호 한 줄.
-- 재현·결과 목록은 리뷰어가 요청하거나 반박할 때만 붙인다.
-- TC 요청을 거절할 때 `(중복 TC 방지)` 는 다른 TC 파일에 비슷한 케이스가 있을 때만, 그 파일을 밝혀서 쓴다.
-- 리뷰가 지적해도 기존 주석의 이슈 태그, 일부러 넣은 빈 줄은 고치지 않는다.
+- "<커밋>에서 수정했습니다." + 1–2 lines on what changed. If fixed again: "다시 수정했습니다", with one parenthesized line on why the earlier fix fell short.
+- Attach repro/result lists only when the reviewer asks or disputes.
+- When declining a TC request, use `(중복 TC 방지)` only if another TC file has a similar case, and name that file.
+- Keep existing issue tags in comments and intentional blank lines even if review flags them.
 
-## TC 리뷰
+## TC review
 
-- 기준은 TC 저장소의 룰북이다. 리뷰할 때마다 TC PR base 브랜치의 파일을 읽는다.
+- The yardstick is the TC repo rulebook, read from the TC PR base branch every review.
   - cubrid-testcases: `sql/rules/test-perspectives.md`, `sql/rules/writing-rules.md`, `medium/rules/*`
   - cubrid-testcases-private-ex: `shell/rules/test-perspectives.md`, `shell/rules/writing-rules.md`
-- 실제 실행해 answer 와 대조하고, 반복 실행으로 플래키를 확인하고, 엔진 PR 의 변경 경로를 지나는지 본다.
+- Do not run TCs locally; CI runs them.
+- New TCs are the main focus: do they pass through the engine PR's changed path, and would they fail before the fix.
+- Changed existing TCs: each answer change is explained by the engine change (spec, arithmetic) and is not a weakened check; grep the three TC repos for missing updates.
 
-## 위험한 엔진 변경의 반복 검증
+## Repeated rounds for risky engine changes
 
-- 저장소·복구 수준의 위험한 변경에만 적용한다. 다른 변경에 쓰기 전에 묻는다.
-- 한 회차 = 서로 다른 관점의 새 에이전트 여러 개(정적 전체 리뷰, 복구·로그·동시성, develop 대비 무작위 SQL, 장애 주입, TLA+, 새 조건 공격). 모두 문제 없으면 성공.
-- 10회 연속 성공하면 끝. 재현된 결함이나 develop 대비 회귀가 나오면 0 부터 다시 센다. 미재현 의심, 사소한 정리, develop 에도 있는 레거시 결함은 기록만 하고 센다.
+- Only for storage/recovery-level risky changes. Ask before using it elsewhere.
+- One round = several fresh agents with different lenses (full static review, recovery/log/concurrency, random SQL vs develop, fault injection, TLA+, new-condition attacks). Round passes if none finds a problem.
+- Done after 10 consecutive passes. A reproduced defect or regression vs develop resets to 0. Unreproduced suspicions, trivial cleanups and legacy defects also in develop are recorded and still count.
 
-## CI 실패
+## CI failures (when the user gives a CI link or PR)
 
-- develop 이 이미 고친 TC 하나만 실패하면 그 TC 변경만 `tc/pr-<N>` 에 가져와 `/run rerun <run id>`. TC develop 전체를 병합하지 않는다(새 엔진용 answer 가 딸려 와 실패한다).
-- 전체 동기화가 필요하면 엔진 브랜치와 TC 브랜치 둘(cubrid-testcases, private-ex)을 함께 develop 에 맞추고 `/run all`.
+Answer: why it failed, is it my regression, do I need to merge develop, what to do to merge. Write to `MD/<KEY>/ci.md`.
+
+1. Pin the PR head SHA. Collect failures per suite (`gh run view <id> --log-failed`, result artifacts).
+2. Baseline: does the same TC fail on the merge-base or a recent develop nightly?
+3. Per failure, relation to the PR: direct (path or answer the PR changed) / possible / unrelated (fails on develop too, or another PR caused it: name it) / unknown (say what would decide it).
+4. Confirm direct/possible by running just that TC locally (shell via the pkill-free CTP copy).
+5. Actions:
+   - If only a TC that develop already fixed fails, bring just that TC change into `tc/pr-<N>` and `/run rerun <run id>`. Never merge all of TC develop (answers for a newer engine come along and fail).
+   - If a full sync is needed, bring the engine branch and both TC branches (cubrid-testcases, private-ex) to develop together and `/run all`.
+   - Otherwise: engine fix or answer update. `/run` only after approval.
+
+| TC | suite | 관계 | 근거 | 조치 |

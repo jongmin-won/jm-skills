@@ -1,11 +1,13 @@
-# CUBRID 개발 작업 규칙 (공유용)
+# CUBRID development rules (shared)
 
-CUBRID 엔진 이슈 수정, PR 리뷰, TC 작업을 Claude Code 와 함께 할 때의 규칙이다.
-`~/.claude/CLAUDE.md` 에서 이 파일을 import 하면 모든 프로젝트와 세션에 적용된다.
+Rules for working on CUBRID engine issues, PR reviews and TCs with Claude Code.
+Import this file from `~/.claude/CLAUDE.md` to apply it to every project and session.
 
-- 답은 한국어로 한다. 코드 식별자와 기술 용어는 원문 그대로 둔다.
-- 커밋, push, PR 생성·수정, 코멘트 게시, approve, Jira 수정은 사용자 승인 뒤에만 한다.
-- 코드 수정 요청이 아닌 질문(개선 방법, 원인 등)에는 분석과 선택지만 보고하고 멈춘다.
+- Answer the user in Korean. Keep code identifiers and technical terms as they are.
+- "반영" from the user means: commit, push, and update the PR title and body. Do that only on "반영" (or an explicit equivalent).
+- Jira (issues, fields, comments) and squash merges: drafts only, the user posts or merges. Comments, approve and `/run`: only after the user approves.
+- When a slash command and the request disagree (e.g. `/cubrid-issue <KEY> 리뷰해 줘`), do not switch on your own. Check who owns the PR (`gh api user --jq .login` vs PR author), state the facts in one line, ask which skill to use, and wait. Someone else's PR: "<KEY> 는 <작성자> 님 PR #<N> 입니다. 리뷰 요청이시면 리뷰로 진행할까요?" (review rules, 03-review) The user's own PR: ask step 5 (self-check) or step 8 (apply review comments).
+- For a question that is not a code change request (how to improve, why something happens), report analysis and options, then stop.
 
 @rules/01-workflow.md
 @rules/02-safety.md
@@ -13,4 +15,3 @@ CUBRID 엔진 이슈 수정, PR 리뷰, TC 작업을 Claude Code 와 함께 할 
 @rules/04-writing.md
 @rules/05-code.md
 @rules/06-environment.md
-@local/servers.md
