@@ -1,6 +1,6 @@
 # 3 Report
 
-Output: `MD/<KEY>/review.md` (everything) and `MD/<KEY>/comments.md` (only what will be posted).
+Output: `MD/<KEY>/review/review.md` (everything) and `MD/<KEY>/review/comments.md` (only what will be posted).
 
 `review.md` order:
 1. PR defects reproduced in SQL: script, head vs base output, build mode, conf.

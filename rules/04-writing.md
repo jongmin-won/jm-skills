@@ -34,4 +34,4 @@
 Applies to bugs found while working an issue or reviewing, not the issue itself.
 1. Report SQL-first as above.
 2. Judge the origin: caused by the current change / legacy also in upstream develop / regression from another PR (name the commit).
-3. Caused by the current change: fix it here. Otherwise do not fix; record it in `MD/<KEY>/found.md` (or the review report) and offer a Jira draft. Once registered it is a new issue for `cubrid-issue` step 1.
+3. Caused by the current change: fix it here. Otherwise do not fix; record it in `MD/<KEY>/issue/found.md` (or the review report) and offer a Jira draft. Once registered it is a new issue for `cubrid-issue` step 1.

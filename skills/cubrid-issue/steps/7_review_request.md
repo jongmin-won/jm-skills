@@ -1,6 +1,6 @@
 # 7 Review request
 
-Output: `MD/<KEY>/review_request.txt`. The user posts it on Teams.
+Output: `MD/<KEY>/issue/review_request.txt`. The user posts it on Teams.
 
 Long messages get the TC review skipped: links first, summary 2–3 lines, one line on what to check in the TC.
 

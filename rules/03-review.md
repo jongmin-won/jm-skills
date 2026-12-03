@@ -5,7 +5,7 @@
 1. Scope: `gh pr view/diff <PR>`, the Jira issue, and the PR's existing comments (bots and people) first, to avoid duplicates.
 2. Baseline is the PR's merge-base, never an old fixed install. Worktrees for head and merge-base, each built with its own prefix (build rules).
 3. Run agents per lens in parallel: a repro agent (real csql, own DB name and `CUBRID_DATABASES`), code review agents (behavior equivalence, error paths and resources, query/privilege semantics, TC answer changes), and a verdict on each bot finding (right / wrong / unreproduced).
-4. Report `MD/<YYYYMMDD>/review_pr<N>.md`: (1) defects reproduced in SQL (2) code-level suspicions, "소스 분석, 미재현" (3) bot verdicts (4) legacy defects also on base.
+4. Report `MD/<KEY>/review/review_pr<N>.md`: (1) defects reproduced in SQL (2) code-level suspicions, "소스 분석, 미재현" (3) bot verdicts (4) legacy defects also on base.
 5. Posting and approve only after user approval.
 
 ## Line comment format
@@ -46,7 +46,7 @@ One finding per comment. Review body empty or one line. Korean.
 - The yardstick is the TC repo rulebook, read from the TC PR base branch every review.
   - cubrid-testcases: `sql/rules/test-perspectives.md`, `sql/rules/writing-rules.md`, `medium/rules/*`
   - cubrid-testcases-private-ex: `shell/rules/test-perspectives.md`, `shell/rules/writing-rules.md`
-- Do not run TCs locally; CI runs them.
+- Run the TC on the pre-fix and post-fix engines to see which cases catch the bug: csql first, CTP if csql cannot settle it (`cubrid-tc-review/checks.md`).
 - New TCs are the main focus: do they pass through the engine PR's changed path, and would they fail before the fix.
 - Changed existing TCs: each answer change is explained by the engine change (spec, arithmetic) and is not a weakened check; grep the three TC repos for missing updates.
 
@@ -58,7 +58,7 @@ One finding per comment. Review body empty or one line. Korean.
 
 ## CI failures (when the user gives a CI link or PR)
 
-Answer: why it failed, is it my regression, do I need to merge develop, what to do to merge. Write to `MD/<KEY>/ci.md`.
+Answer: why it failed, is it my regression, do I need to merge develop, what to do to merge. Write to `MD/<KEY>/issue/ci.md`.
 
 1. Pin the PR head SHA. Collect failures per suite (`gh run view <id> --log-failed`, result artifacts).
 2. Baseline: does the same TC fail on the merge-base or a recent develop nightly?

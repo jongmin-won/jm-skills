@@ -17,6 +17,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | `rules/06-environment.md` | Jira REST, 저장소, 빌드 선행 조건, 다른 DBMS 비교 |
 | `skills/cubrid-issue` | 이슈 10단계 진행 ("CBRD-xxxxx 진행하자") |
 | `skills/cubrid-pr-review` | 남의 엔진 PR 설명·리뷰·재검증 ("PR #8xxx 리뷰해 줘") |
+| `skills/cubrid-tc-review` | TC PR 리뷰: 이슈·TC 파악, 룰북, 케이스별 수정 전·후 실행과 중복 ("TC PR #4xxx 리뷰해 줘") |
 
 ## 스킬 사용법
 
@@ -31,7 +32,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | 새 PR 열기 | `PR 열어줘` (기본 draft) |
 
 동작:
-- 시작하면 Jira, 엔진 PR, TC PR, `MD/<이슈>/state.md` 를 보고 지금 상태를 2~3줄로 알려 준 뒤 어느 단계를 할지 묻는다.
+- 시작하면 Jira, 엔진 PR, TC PR, `MD/<이슈키>/issue/state.md` 를 보고 지금 상태를 2~3줄로 알려 준 뒤 어느 단계를 할지 묻는다.
 - 한 번에 한 단계만 읽고 한다. 단계가 끝나면 "다음 N단계 할까요?" 라고 묻는다.
 - 예외: 4단계(구현)가 끝나면 5단계(검증)는 묻지 않고 자동으로 돈다. 결함은 고치고 다시 검증하며, 끝나면 SQL 재현 중심으로 한 번 보고한다.
 - 끊긴 작업은 처음부터 하지 않는다. `state.md`, 브랜치, 반쯤 채운 파일을 보고 "여기부터 이어서 할까요?" 라고 한 번 묻는다.
@@ -51,7 +52,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | 9 머지 | 리뷰어별 approve 확인, `squash.md` | 머지 |
 | 10 마무리 | Fix Version, QA 코멘트 초안 | Jira 반영 |
 
-산출물은 엔진 clone 의 `MD/<이슈키>/` 에 모인다 (`.git/info/exclude` 에 `/MD/`).
+산출물은 엔진 clone 의 `MD/<이슈키>/` 아래 `issue/`, `review/`, `tc-review/`, `backport-<버전>/`, `tmp/`(테스트 부산물) 로 나뉜다 (`.git/info/exclude` 에 `/MD/`). Jira 키 전에는 `MD/draft-<날짜>-<주제>/`.
 
 ### cubrid-pr-review (남의 PR 리뷰)
 
@@ -69,12 +70,24 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 
 - 라벨: `[결함]` SQL 재현만, `[제안]`, `[질문]`, `[성능저하]` release 측정 표 필수.
 - 초안 형식은 `skills/cubrid-pr-review/comment_format.md` 와 견본 `example_perf.md`.
-- 끝나면 worktree·빌드·DB 는 지우고 `MD/<이슈키>/` 기록만 남긴다.
+- PR 이 머지되거나 닫히면 `MD/<이슈키>/tmp/` 와 worktree 는 지우고 `review/` 기록만 남긴다.
+
+### cubrid-tc-review (TC PR 리뷰)
+
+`/cubrid-tc-review https://github.com/CUBRID/cubrid-testcases/pull/4xxx`
+
+| 단계 | 하는 일 | 사람이 할 일 |
+|---|---|---|
+| 1 파악 | 이슈(기존 explain 재사용), TC 종류, 이전 TC 대비 변경, 새 TC/answer 갱신 판별 | 확인 |
+| 2 룰북 | base 브랜치 룰북 항목별 대조 | 확인 |
+| 3 케이스 | 수정 전·후 엔진에서 실행(csql → CTP), 결함 재현/대조/경로 밖, 기존 TC 중복 | 확인 |
+| 4 보고 | 지적을 하나씩 같이 검토, 살아남은 것만 `comments.md` | `올려줘`, approve |
+
+- 본인 TC PR 이면 `cubrid-issue` 6단계로 간다. 공통 검사는 `skills/cubrid-tc-review/checks.md` 하나.
 
 ### 그 밖의 일
 
-TC 리뷰, CI 실패 분석은 스킬 없이 링크와 함께 요청하면 `rules/` 를 따라 처리한다.
-- `TC PR #4xxx 리뷰해 줘`
+CI 실패 분석은 스킬 없이 링크와 함께 요청하면 `rules/` 를 따라 처리한다.
 - `<CI 링크> 왜 실패야? 내 회귀야? 머지하려면 뭐 해야 돼?`
 
 ## 설치 (서버마다 한 번)

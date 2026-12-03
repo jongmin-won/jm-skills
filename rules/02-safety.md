@@ -18,6 +18,10 @@
 ## Deleting
 
 - The server is shared. When the disk fills, admins delete files by last-used date. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
+- Keep documents (`.md`, `.txt`, `.html`, TC drafts, saved diffs). Delete byproducts (`MD/<KEY>/tmp/`, `~/github/wt_<KEY>_*`):
+  - an issue: once every Planned Version is in Fix Version/s
+  - a review: once the PR is squash-merged or closed (check with `gh pr view <N> --json state`); until then keep it for re-checks
+  - in progress: keep, and report it with its size when cleaning up
 - Pure temp files (run outputs, scratch scripts, throwaway DBs): delete without asking.
 - Things that may still be needed (measurement env or worktree of a PR under review): do not delete. Explain why it may be needed and ask for approval.
 - Delete only the current task's artifacts. For other issues' folders or DBs, show a list with sizes and delete only what the user picks.

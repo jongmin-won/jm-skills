@@ -2,7 +2,7 @@
 
 Runs on its own once the user says to start. Stop only if a build fails for an environment reason or the PR head moves (then re-run on the new head).
 
-1. Baseline: `git fetch upstream pull/<N>/head:pr<N> develop`; base = `git merge-base pr<N> upstream/develop`. Worktrees `~/github/wt_pr<N>` and `~/github/wt_pr<N>_base`; build them one after the other (never in parallel, OOM risk) in one background command, each with its own prefix; confirm each by version string and a PR-specific string.
+1. Baseline: `git fetch upstream pull/<N>/head:pr<N> develop`; base = `git merge-base pr<N> upstream/develop`. Worktrees `~/github/wt_<KEY>_head` and `~/github/wt_<KEY>_base`, install prefixes `MD/<KEY>/tmp/head` and `MD/<KEY>/tmp/base`; build them one after the other (never in parallel, OOM risk) in one background command, each with its own prefix; confirm each by version string and a PR-specific string.
 2. `verify.md` table: one row per PR claim (from `explain.md`), per ①②③ risk, and per changed existing path.
 
 ```

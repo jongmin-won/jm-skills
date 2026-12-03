@@ -28,10 +28,22 @@ For Jira, everything is a draft: new issue, body/field edits, comments. The user
 - An issue is done only when every Planned version is in Fix. Status (Resolved/Closed) or a merged PR alone does not mean done.
 - Issues closed as Duplicate or Won't Fix are done without Fix.
 
-## Output folders
+## Output folders (all skills)
 
-- Keep issue work in one folder `MD/<KEY>/`.
-- Overwrite drafts in place; no `_v2` files. Delete run outputs and intermediate results when done.
-- Review reports: `MD/<YYYYMMDD>/review_pr<N>.md`.
-- TC drafts go to MD first. Commit to a TC PR branch only when the user names it.
-- Deliverables for the user go to MD, not the session scratchpad.
+```
+MD/<KEY>/                  under the engine clone (`/MD/` in .git/info/exclude)
+├── issue/                 cubrid-issue documents (jira.txt, pr.md, verify.md, tests/ for TC drafts)
+├── review/                engine PR review (explain.md, review_pr<N>.md, comments.md)
+├── tc-review/             TC PR review (review_tc<N>.md)
+├── backport-<version>/    backport done under the same key (pr.md, tc_pr.md)
+└── tmp/                   every test byproduct: installs, DBs, run outputs, logs
+MD/draft-<YYYYMMDD>-<topic>/   work before a Jira key exists, same layout; move it into MD/<KEY>/ once registered
+```
+
+- Documents only in `issue/`, `review/`, `tc-review/`, `backport-*/`. Nothing over a few MB there; byproducts go to `tmp/`.
+- Create a folder only when its first file is written. A backport with its own key gets its own `MD/<KEY>/`; note each key in the other's `state.md`.
+- Before starting step 1 of any skill, look for `MD/<KEY>/*/explain.md` or `investigate.md` and reuse it instead of reading the issue again.
+- Worktrees stay outside MD: `~/github/wt_<KEY>_<purpose>` (a checkout inside the engine clone gets scanned by search and indexing, and `git clean -x` would take it).
+- Session scratchpad: only throwaway scripts of the current session. Deliverables go to MD.
+- Overwrite drafts in place; no `_v2` files.
+- TC drafts go to `issue/tests/` first. Commit to a TC PR branch only when the user names it.

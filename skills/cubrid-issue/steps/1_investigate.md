@@ -1,6 +1,6 @@
 # 1 Investigate
 
-Output: `MD/<KEY>/investigate.md`
+Output: `MD/<KEY>/issue/investigate.md`
 
 1. Read the Jira issue and comments via REST (environment rules). Search duplicates with JQL over `https://jira.cubrid.org/rest/api/2/search?jql=...` (the http URL redirects and double-encodes the query).
    - If Jira already holds a cause and repro, re-verify them on current upstream/develop and update stale `file:line` instead of redoing.

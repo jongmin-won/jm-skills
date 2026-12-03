@@ -1,6 +1,6 @@
 # 4 Implement, PR
 
-1. Branch `CBRD-<n>` from latest upstream/develop (worktree if needed).
+1. In the main clone, `git fetch upstream develop` and branch `CBRD-<n>` from that latest upstream/develop (a worktree only when the main clone is busy). Before switching, report uncommitted changes in the main clone instead of stashing them silently; note the previous branch in `state.md`. Keep the fix uncommitted until "반영", so the user's tool shows it as local changes.
 2. Implement only the agreed design. No out-of-scope cleanup. Code and comment rules are in context (05-code, 04-writing).
 3. Build debug (asserts) per the build rules and run the repro. Release build too before step 5 ends (`-Werror`, no asserts).
 4. Run `~/codestyle.sh` on each changed source file (formatting rules).

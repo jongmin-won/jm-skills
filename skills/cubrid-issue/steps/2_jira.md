@@ -1,6 +1,6 @@
 # 2 Jira draft
 
-Output: `MD/<KEY>/jira.txt`. The user registers it and fills the fields. Draft only.
+Output: `MD/<KEY>/issue/jira.txt`. The user registers it and fills the fields. Draft only.
 
 Jira wiki markup, Korean. Describe only what is wrong; no cause or fix (design may change it).
 

@@ -1,6 +1,6 @@
 # 10 Close
 
-Output: Jira change list and `MD/<KEY>/qa_comment.txt`. The user applies them.
+Output: Jira change list and `MD/<KEY>/issue/qa_comment.txt`. The user applies them.
 
 1. Get the merge commit hashes per repo.
 2. Jira change list (the user applies it by hand): Fix Version/s = merged version. Status and other Planned lines (backports) are the user's call; do not propose them.

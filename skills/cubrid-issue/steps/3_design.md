@@ -1,6 +1,6 @@
 # 3 Design
 
-Output: `MD/<KEY>/design.md`, `verify.md`, `tla/` if used
+Output: `MD/<KEY>/issue/design.md`, `verify.md`, `tla/` if used
 
 1. Write 2–3 fix options: where it changes, pros, risks, performance impact. Avoid proposing optimization fallbacks.
 2. Recommend one, with the reason.

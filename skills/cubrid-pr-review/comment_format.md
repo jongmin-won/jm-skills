@@ -27,7 +27,7 @@ Draft writing (model: `example_perf.md`):
 - 원인: first what the PR intends and why it is right, then what that change also breaks. Function names only.
 - 제안: one concrete change, phrased as a question ("…하면 어떨까요?"), plus the goal it should reach ("위 문제 1~3 이 대조와 같이 …"). If leaving it is acceptable, say what to add to the PR body instead.
 - Plain words. No internal shorthand ("접힌다", "비차단", "tier"); describe what happens instead.
-- Draft file `MD/<KEY>/comments.md`: a 검토용 메모 block on top (line to attach each comment, raw measurement location), then one comment per `---`.
+- Draft file `MD/<KEY>/review/comments.md`: a 검토용 메모 block on top (line to attach each comment, raw measurement location), then one comment per `---`.
 
 Labels:
 - `[결함]`: reproduced in SQL on the PR head (base output beside it). Nothing else is a defect.
