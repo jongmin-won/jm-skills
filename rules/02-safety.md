@@ -3,6 +3,7 @@
 ## CUBRID processes
 
 - Never kill/pkill cub_server, cub_master, csql and the like. Stop with `cubrid server stop <db>` or `cubrid service stop`.
+  - Orphans the utilities cannot reach (install deleted: master gone, or a CAS without its broker; try `cub_commdb -A` with a conf holding that master's port first): list pid, command and exe, explain why the utilities cannot stop them, and ask for kill approval. With approval, SIGTERM first, SIGKILL only if still alive.
 - Do not pipe start/stop output: the daemon holds the pipe and the shell never returns.
   - Start with `cubrid server start <db> > file 2>&1 < /dev/null &`, then poll `csql -u dba <db> -c "select 1"` every 2 seconds until it connects.
   - Stop the same way and confirm with `pgrep -f "cub_server <db>"`.
@@ -20,7 +21,7 @@
 - Pure temp files (run outputs, scratch scripts, throwaway DBs): delete without asking.
 - Things that may still be needed (measurement env or worktree of a PR under review): do not delete. Explain why it may be needed and ask for approval.
 - Delete only the current task's artifacts. For other issues' folders or DBs, show a list with sizes and delete only what the user picks.
-- Stop servers running from a path with cubrid utilities before deleting it.
+- Stop servers running from a path with cubrid utilities before deleting it. `cub_server <db>` has no path in its command line, so find them by `readlink /proc/<pid>/exe` and the `CUBRID` in `/proc/<pid>/environ`, not `pgrep -f <path>`.
 
 ## Commits and posting
 
@@ -34,6 +35,7 @@
 ## Builds
 
 - Build yourself when a test needs it, in the background (`run_in_background`), and say which mode and why. No code change, no build.
+- Never run two full builds at once (shared server: parallel debug builds once triggered the OOM killer, which kills the whole login session). Chain base and head builds in one background command, and check `free -g` first if other heavy jobs run.
 - Main clone: install into `$CUBRID` (`~/CUBRID`); overwriting it is fine. Follow `~/make_build_demodb.sh` if present (run with `bash`): `cubrid service stop` if the master runs, `./build.sh -t 64 -m <mode> -g ninja -p $CUBRID build`, then recreate demodb. Then check the binary's version string.
 - Worktrees (PR review base/head, release lines): each gets its own `-p <prefix>` and `CUBRID_DATABASES`, never `$CUBRID`.
 - If a build fails for an environment reason (missing tool, Perl module) or would take over another session's server, ask the user.

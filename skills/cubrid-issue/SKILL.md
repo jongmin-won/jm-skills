@@ -1,6 +1,6 @@
 ---
 name: cubrid-issue
-description: Use when working on a CUBRID issue (CBRD-xxxxx) or its PR — starting a new issue, resuming one, or doing one step of it (investigate, Jira draft, design, implement, local verify, TC, review request, apply review, merge, Jira close, CI failure analysis). Triggers like "/cubrid-issue CBRD-28xxx", "이슈 진행하자", "5번 검증 해줘".
+description: Use when working on a CUBRID issue (CBRD-xxxxx) or its PR — starting a new issue, resuming one, or doing one step of it (investigate, Jira draft, design, implement, local verify, TC, review request, apply review, merge, Jira close). Triggers like "/cubrid-issue CBRD-28xxx", "이슈 진행하자", "5번 검증 해줘".
 ---
 
 # cubrid-issue

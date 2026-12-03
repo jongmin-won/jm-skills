@@ -25,10 +25,12 @@ One finding per comment. Review body empty or one line. Korean.
 ​```
 
 ### 원인
-<sha 고정 blob 링크와 짧은 설명>
+<함수 이름과 짧은 설명. 줄 번호 링크 없이. 걸 줄은 초안의 검토용 메모에만>
 ```
 
-- Labels: `[결함]` (reproduced only), `[제안]`, `[질문]` (give the options), `[코드 품질]` (2–3 lines). If blocking is unclear, write "비차단".
+- Labels: `[결함]` reproduced in SQL only, `[제안]` unclear but worth changing, `[질문]` genuine questions only, `[코드 품질]` (2–3 lines), `[성능저하]` results are right but slower than base: only with a measurement table (release build, base and head hashes, data size, method: runs, warm-up dropped, median, repeats). Do not tag titles with jargon like "비차단". If it matters that the finding does not block the merge, say so in plain words in the body.
+- Write drafts readably and with evidence: one sentence per line, repro parts labeled with SQL comments (데이터, 대조, 문제 1~n) and develop/PR output under each, every claim backed by output or a measurement.
+- Review findings with the user one by one first. Post only the survivors, only when the user says "올려줘".
 - Repro is copy-paste runnable from the csql connect line. Head and base hashes side by side, with build mode and conf.
 - No numbered lists like `**[1]** ... **[10]**`.
 

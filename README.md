@@ -16,6 +16,66 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | `rules/05-code.md` | 헬퍼 작성, 최적화 fallback, 발동 로그 검증 |
 | `rules/06-environment.md` | Jira REST, 저장소, 빌드 선행 조건, 다른 DBMS 비교 |
 | `skills/cubrid-issue` | 이슈 10단계 진행 ("CBRD-xxxxx 진행하자") |
+| `skills/cubrid-pr-review` | 남의 엔진 PR 설명·리뷰·재검증 ("PR #8xxx 리뷰해 줘") |
+
+## 스킬 사용법
+
+### cubrid-issue (이슈 진행)
+
+| 하고 싶은 것 | 이렇게 요청 |
+|---|---|
+| 새 이슈를 처음부터 | `/cubrid-issue CBRD-28xxx 진행하자` |
+| 하다 끊긴 이슈 이어서 | `/cubrid-issue CBRD-28xxx 이어서` |
+| 특정 단계만 | `/cubrid-issue CBRD-28xxx 5번 검증 해줘`, `Jira 초안만 써줘` |
+| 코드·PR 반영 | diff 를 본 뒤 `반영` (커밋 + push + PR 제목·본문 갱신) |
+| 새 PR 열기 | `PR 열어줘` (기본 draft) |
+
+동작:
+- 시작하면 Jira, 엔진 PR, TC PR, `MD/<이슈>/state.md` 를 보고 지금 상태를 2~3줄로 알려 준 뒤 어느 단계를 할지 묻는다.
+- 한 번에 한 단계만 읽고 한다. 단계가 끝나면 "다음 N단계 할까요?" 라고 묻는다.
+- 예외: 4단계(구현)가 끝나면 5단계(검증)는 묻지 않고 자동으로 돈다. 결함은 고치고 다시 검증하며, 끝나면 SQL 재현 중심으로 한 번 보고한다.
+- 끊긴 작업은 처음부터 하지 않는다. `state.md`, 브랜치, 반쯤 채운 파일을 보고 "여기부터 이어서 할까요?" 라고 한 번 묻는다.
+- 남의 PR 에 리뷰를 요청하면 이슈 진행 대신 리뷰로 할지 묻는다.
+- Jira 와 스쿼시 머지는 초안만 만든다. 올리기와 머지는 사람이 한다.
+
+| 단계 | 하는 일 | 사람이 할 일 |
+|---|---|---|
+| 1 조사 | 재현, 원인, 다른 DBMS, 최초 발생 버전 | 결과 확인 |
+| 2 Jira | `jira.txt` 초안 | 읽고 고쳐서 등록 |
+| 3 설계 | 선택지, 위험한 변경이면 검증 계획, `verify.md` | 설계 합의 |
+| 4 구현 | 수정, 빌드, codestyle, `pr.md` | `반영` |
+| 5 검증 | 자동 반복 검증, 최종 보고 | 보고 확인 후 `반영` |
+| 6 TC | 기존 TC 중복 확인, 초안, 세 빌드 실행 | `반영` |
+| 7 리뷰 요청 | Teams 문구 | Teams 에 올림 |
+| 8 리뷰 반영 | 지적 판정, 수정, 답글 초안 | `반영`, 답글 승인 |
+| 9 머지 | 리뷰어별 approve 확인, `squash.md` | 머지 |
+| 10 마무리 | Fix Version, QA 코멘트 초안 | Jira 반영 |
+
+산출물은 엔진 clone 의 `MD/<이슈키>/` 에 모인다 (`.git/info/exclude` 에 `/MD/`).
+
+### cubrid-pr-review (남의 PR 리뷰)
+
+| 하고 싶은 것 | 이렇게 요청 |
+|---|---|
+| 리뷰 시작 | `/cubrid-pr-review https://github.com/CUBRID/cubrid/pull/8xxx` |
+| 작성자가 고친 뒤 다시 보기 | `PR #8xxx 재검증해 줘` |
+| 초안 게시 | 초안을 하나씩 검토한 뒤 `올려줘` |
+
+| 단계 | 하는 일 | 사람이 할 일 |
+|---|---|---|
+| 1 설명 | `explain.md`, 흐름이 복잡하면 그림 페이지(claude.ai 아티팩트 링크) | 읽고 질문, "시작" |
+| 2 리뷰 | merge-base·head 순차 빌드, `verify.md`, 관점별 에이전트, 봇 판정, SQL 재현 | 없음 (자동) |
+| 3 보고 | `review.md`, 지적을 하나씩 같이 검토, 살아남은 것만 `comments.md` | 유지·삭제 결정, `올려줘`, approve |
+
+- 라벨: `[결함]` SQL 재현만, `[제안]`, `[질문]`, `[성능저하]` release 측정 표 필수.
+- 초안 형식은 `skills/cubrid-pr-review/comment_format.md` 와 견본 `example_perf.md`.
+- 끝나면 worktree·빌드·DB 는 지우고 `MD/<이슈키>/` 기록만 남긴다.
+
+### 그 밖의 일
+
+TC 리뷰, CI 실패 분석은 스킬 없이 링크와 함께 요청하면 `rules/` 를 따라 처리한다.
+- `TC PR #4xxx 리뷰해 줘`
+- `<CI 링크> 왜 실패야? 내 회귀야? 머지하려면 뭐 해야 돼?`
 
 ## 설치 (서버마다 한 번)
 
