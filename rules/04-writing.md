@@ -15,7 +15,8 @@
 
 ## Jira
 
-- Body and comments in Jira wiki markup (`h2.`, `||table||`, `{code:sql}`, `{noformat}`, `{{code}}`), Korean.
+- Body and comments in Jira wiki markup (`h2.`, `||table||`, `{code:sql}`, `{noformat}`), Korean.
+- No `{{...}}` inline monospace in Jira drafts; write identifiers, statements and messages as plain text (the rendering breaks up the sentences). Longer code goes in `{code}` blocks.
 - Comparison/investigation comments: 결과 → 테스트 결과 → 재현 쿼리.
 - Mark inferred (unmeasured) content as inference.
 

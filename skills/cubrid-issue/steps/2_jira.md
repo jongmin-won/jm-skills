@@ -2,7 +2,7 @@
 
 Output: `MD/<KEY>/issue/jira.txt`. The user registers it and fills the fields. Draft only.
 
-Jira wiki markup, Korean. Describe only what is wrong; no cause or fix (design may change it).
+Jira wiki markup, Korean, no `{{...}}` (rules/04-writing). Describe only what is wrong; no cause or fix (design may change it).
 
 ```
 제목: <어떤 조건에서 무엇이 틀리는지 한 줄>
