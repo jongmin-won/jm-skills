@@ -2,8 +2,8 @@
 
 Runs on its own once the user says to start. Stop only if a build fails for an environment reason or the PR head moves (then re-run on the new head).
 
-1. Baseline: `git fetch upstream pull/<N>/head:pr<N> develop`; base = `git merge-base pr<N> upstream/develop`. Worktrees `~/github/wt_<KEY>_head` and `~/github/wt_<KEY>_base`, install prefixes `MD/<KEY>/tmp/head` and `MD/<KEY>/tmp/base`; build them one after the other (never in parallel, OOM risk) in one background command, each with its own prefix; confirm each by version string and a PR-specific string.
-2. `verify.md` table: one row per PR claim (from `explain.md`), per ①②③ risk, and per changed existing path.
+1. Baseline: `git fetch upstream pull/<N>/head:pr<N> develop`; base = `git merge-base pr<N> upstream/develop`. Worktrees `~/github/wt_<KEY>_head` and `~/github/wt_<KEY>_base`, install prefixes `MD/<KEY>/tmp/build/head` and `MD/<KEY>/tmp/build/base`; build them one after the other (never in parallel, OOM risk) in one background command, each with its own prefix; confirm each by version string and a PR-specific string.
+2. `2_verify.md` table: one row per PR claim (from `1_explain.md`), per ①②③ risk, and per changed existing path.
 
 ```
 | # | 확인할 것 | 출처 | 방법 | base | head | 판정 |
@@ -18,4 +18,4 @@ Runs on its own once the user says to start. Stop only if a build fails for an e
    - unreproduced: code reading only
 7. One cross review at the end (different model family if its CLI exists, otherwise a fresh agent) on the findings, to knock out wrong ones.
 
-Done when: every `verify.md` row has base, head and a verdict; each suspicion is classified.
+Done when: every `2_verify.md` row has base, head and a verdict; each suspicion is classified.

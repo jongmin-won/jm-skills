@@ -6,21 +6,21 @@ description: Use when asked to review someone else's CUBRID engine PR (CUBRID/cu
 # cubrid-pr-review
 
 Three phases. Read only the step file of the current phase. Talk to the user in Korean.
-Folder: `MD/<KEY>/review/` under the engine clone (`<KEY>` = the PR's CBRD key); byproducts in `MD/<KEY>/tmp/`. Layout: rules/01-workflow, Output folders.
+Folder: `MD/<KEY>/review/` under the engine clone (`<KEY>` = the PR's CBRD key); byproducts in `MD/<KEY>/tmp/{build,gh,run}/`. Layout: rules/01-workflow, Output folders.
 
 ## Entry
 
 1. `gh pr view <N> -R CUBRID/cubrid --json title,author,state,headRefOid,baseRefName`. If the author is the user (`gh api user --jq .login`), ask whether to run `cubrid-issue` step 5 or 8 instead, and wait.
-2. If `MD/<KEY>/review/state.md` or `review.md` exists, this is a re-check or a resume: read `steps/recheck.md`.
+2. If `MD/<KEY>/review/state.md` or `3_report.md` exists, this is a re-check or a resume: read `steps/recheck.md`.
 3. Otherwise start phase 1.
 
 ## Phases
 
 | # | File | Done when | Gate |
 |---|---|---|---|
-| 1 | `steps/1_explain.md` | `explain.md` (and a picture if complex) lets the user say what the PR does | **STOP** user reads, asks questions; review starts when the user says so |
-| 2 | `steps/2_review.md` | every row of `verify.md` checked on base and head; cross review done | runs on its own |
-| 3 | `steps/3_report.md` | findings reviewed with the user; surviving drafts in `comments.md` | **STOP** post only when the user says "올려줘"; approve is the user's |
+| 1 | `steps/1_explain.md` | `1_explain.md` (and a picture if complex) lets the user say what the PR does | **STOP** user reads, asks questions; review starts when the user says so |
+| 2 | `steps/2_review.md` | every row of `2_verify.md` checked on base and head; cross review done | runs on its own |
+| 3 | `steps/3_report.md` | findings reviewed with the user; surviving drafts in `4_comments.md` | **STOP** post only when the user says "올려줘"; approve is the user's |
 
 ## Always
 

@@ -15,4 +15,4 @@ TC: <TC PR 링크> (<suite>, <case 수>, 실행 약 N분)
 TC 는 <무엇을 검사하는지 한 줄> 확인 부탁드립니다.
 ```
 
-Done when: `review_request.txt` exists.
+Done when: `7_review_request.txt` exists.

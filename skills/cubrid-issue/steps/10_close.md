@@ -23,4 +23,4 @@ Short form (no exceptions): `develop 에 머지했습니다. sql TC 를 추가�
 
 4. List this issue's worktrees, installs and test DBs with `du -sh` and ask which to delete. Delete pure temp files without asking.
 
-Done when: Jira change list and `qa_comment.txt` exist and leftovers were reported.
+Done when: Jira change list and `10_qa_comment.txt` exist and leftovers were reported.

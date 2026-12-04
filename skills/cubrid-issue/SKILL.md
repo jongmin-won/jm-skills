@@ -21,12 +21,12 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 3. Tell the user in 2–3 lines what exists and ask which step to do.
    - Nothing exists: propose step 1.
    - `state.md` exists: propose the step after its last `done`.
-   - No `state.md` but artifacts exist: infer the step from them (jira.txt, pr.md, PR state, Jira status), propose it, and offer to write `state.md`.
+   - No `state.md` but artifacts exist: infer the step from them (`2_jira.txt`, `4_pr.md`, PR state, Jira status), propose it, and offer to write `state.md`.
    - Always do the step the user names.
 4. Resuming interrupted work: never restart from step 1. Before proposing, also look at:
    - `state.md` `wip` lines (what was in progress and which rows/cases were done)
    - the issue branch or worktree: `git status`, `git stash list`, unpushed commits, PR head vs local head
-   - half-filled files (`verify.md` empty result cells, TC drafts without results)
+   - half-filled files (`5_verify.md` empty result cells, TC drafts without results)
    - servers still running from this issue's installs (stop them with cubrid utilities), leftover test DBs
    - this server's Claude memory notes for the issue (project memory), if any
    - whether upstream/develop moved since the branch base (rebase may be needed)
@@ -44,15 +44,15 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 | # | File | Done when | Gate |
 |---|---|---|---|
 | 1 | `steps/1_investigate.md` | one repro command shows the defect every run; cause at `file:line`; first bad line; other-DBMS comparison | report |
-| 2 | `steps/2_jira.md` | `jira.txt` draft exists | user registers |
-| 3 | `steps/3_design.md` | `design.md` (options, choice) and `verify.md` table exist | user agrees |
+| 2 | `steps/2_jira.md` | `2_jira.txt` draft exists | user registers |
+| 3 | `steps/3_design.md` | `3_design.md` (options, choice) and `5_verify.md` table exist | user agrees |
 | 4 | `steps/4_implement.md` | code change builds (then step 5 starts) | commit+push+PR on "반영", usually after step 5 |
-| 5 | `steps/5_verify.md` | every `verify.md` row passes; final cross review finds nothing new | runs on its own; report at the end |
+| 5 | `steps/5_verify.md` | every `5_verify.md` row passes; final cross review finds nothing new | runs on its own; report at the end |
 | 6 | `steps/6_tc.md` | TC draft (or skip reason) and three-build results exist | commit+push to TC branch on "반영" |
-| 7 | `steps/7_review_request.md` | `review_request.txt` exists | user posts on Teams |
+| 7 | `steps/7_review_request.md` | `7_review_request.txt` exists | user posts on Teams |
 | 8 | `steps/8_review.md` | every comment judged, reply drafted | fix diff: "반영"; replies after approval |
-| 9 | `steps/9_merge.md` | per-reviewer approvals checked; `squash.md` exists | user merges |
-| 10 | `steps/10_close.md` | Jira change list and `qa_comment.txt` exist | user updates Jira |
+| 9 | `steps/9_merge.md` | per-reviewer approvals checked; `9_squash.md` exists | user merges |
+| 10 | `steps/10_close.md` | Jira change list and `10_qa_comment.txt` exist | user updates Jira |
 
 ## Always
 
@@ -64,5 +64,5 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 
 ## Issue folder
 
-`state.md`, `investigate.md`, `jira.txt`, `design.md`, `tla/`, `verify.md`, `pr.md`, `tests/`, `review_request.txt`, `review.md`, `squash.md`, `qa_comment.txt`, `found.md`.
+`state.md`, `1_investigate.md`, `2_jira.txt`, `3_design.md`, `tla/`, `4_pr.md`, `5_verify.md`, `6_tests/`, `7_review_request.txt`, `8_review.md`, `9_squash.md`, `10_qa_comment.txt`, `found.md`, `ci.md`. Byproducts in `MD/<KEY>/tmp/{build,gh,run}/` (rules/01-workflow).
 Overwrite drafts in place. Delete run outputs and throwaway DBs when done.

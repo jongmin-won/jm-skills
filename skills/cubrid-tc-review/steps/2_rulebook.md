@@ -6,4 +6,4 @@ Table `| 항목 | 룰북 (file:line) | 이 TC | 판정 |` covering at least: pla
 
 For a changed existing TC also: scenario kept, only nondeterministic output changed, `.answer_win` untouched.
 
-Report violations first, then minor points. Say which existing review comments are right and which are not.
+Write the table to `MD/<KEY>/tc-review/2_rulebook.md`. Rulebook copies go to `MD/<KEY>/tmp/gh/`. Report violations first, then minor points. Say which existing review comments are right and which are not.

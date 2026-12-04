@@ -4,12 +4,12 @@ Goal: a reviewer in another session or agent finds no defect.
 
 **This step runs on its own.** Build, run, spawn agents, fix defects caused by the change, and re-verify without asking. Stop and ask only when (a) a fix would change the agreed design, (b) the same row still fails after 3 fix attempts, or (c) the defect is not caused by this change (legacy or another PR: record it, do not fix). Never commit or push here; that waits for "반영". Build what you need yourself (build rules); the final state is verified on both release and debug.
 
-If `verify.md` is missing, create it first: `| # | 확인할 것 | 출처 | 방법 | 결과 |`, with E rows per Expected Result, D rows per design decision, R rows per changed existing path.
+If `5_verify.md` is missing, create it first: `| # | 확인할 것 | 출처 | 방법 | 결과 |`, with E rows per Expected Result, D rows per design decision, R rows per changed existing path.
 If the PR is already merged, ask whether to verify anyway; then compare `merge^1` against `merge` instead of merge-base against head. Read `~/.claude/skills/cubrid-issue/PITFALLS.md` first.
 
 ## Tool check first
 
-Run `~/.claude/skills/cubrid-issue/scripts/check_tools.sh verify` before picking tools. Do not stop for a missing tool: use the fallback (another tool or skip) and keep going. In the final report, list each missing tool you would have picked: what it would have checked for this issue and the install hint. Never install anything during this step. Record skipped tools and why under `verify.md`.
+Run `~/.claude/skills/cubrid-issue/scripts/check_tools.sh verify` before picking tools. Do not stop for a missing tool: use the fallback (another tool or skip) and keep going. In the final report, list each missing tool you would have picked: what it would have checked for this issue and the install hint. Never install anything during this step. Record skipped tools and why under `5_verify.md`.
 
 ## Pick tools per issue
 
@@ -24,7 +24,7 @@ Baseline (usually run):
 | gcov | new branches | `./build.sh -m coverage build`; were the changed lines executed |
 | Multi-lens agents | always | lenses: behavior equivalence, error paths and resources, query/privilege semantics, concurrency. Count by diff size: <50 lines 1 agent, 50–200 lines 2, >200 lines or storage/recovery 3. Finish with one cross review by a different model family if its CLI exists (`codex`, `gemini`), otherwise a fresh agent on another Claude model |
 
-Add when the issue calls for it: TSan (locks, shared state), fault injection (recovery, error paths), SQLancer-style TLP/NoREC (optimizer results), valgrind (leaks). Do not run everything. Under `verify.md`, one line per tool: chosen or not, and why.
+Add when the issue calls for it: TSan (locks, shared state), fault injection (recovery, error paths), SQLancer-style TLP/NoREC (optimizer results), valgrind (leaks). Do not run everything. Under `5_verify.md`, one line per tool: chosen or not, and why.
 
 ## Rules
 
@@ -35,12 +35,12 @@ Add when the issue calls for it: TSan (locks, shared state), fault injection (re
 
 ## Stop rule
 
-Done when every `verify.md` row passes and the final cross review finds nothing new. On a defect: fix, re-run that row and the cross review.
-For risky changes, follow the verification plan agreed in step 3's `design.md`. If a risk shows up that step 3 did not foresee, stop and discuss it.
+Done when every `5_verify.md` row passes and the final cross review finds nothing new. On a defect: fix, re-run that row and the cross review.
+For risky changes, follow the verification plan agreed in step 3's `3_design.md`. If a risk shows up that step 3 did not foresee, stop and discuss it.
 
 ## Final report
 
-One message in Korean: `verify.md` summary (rows passed, tools used/skipped), then each defect found and fixed during the loop, SQL-first as below, with the fix diff. Then legacy/other-PR defects recorded but not fixed. Then wait for "반영".
+One message in Korean: `5_verify.md` summary (rows passed, tools used/skipped), then each defect found and fixed during the loop, SQL-first as below, with the fix diff. Then legacy/other-PR defects recorded but not fixed. Then wait for "반영".
 
 ## Reporting a defect (SQL first)
 
@@ -50,4 +50,4 @@ One message in Korean: `verify.md` summary (rows passed, tools used/skipped), th
 
 If SQL cannot show it (race, crash-only, internal state), say so and give the closest observable (probe log, gdb backtrace).
 
-Done when: every result cell in `verify.md` is filled with the command and output location; throwaway DBs and installs created in this step are deleted. Older artifacts in the folder: list them and ask.
+Done when: every result cell in `5_verify.md` is filled with the command and output location; throwaway DBs and installs created in this step are deleted. Older artifacts in the folder: list them and ask.

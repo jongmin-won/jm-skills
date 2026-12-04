@@ -22,7 +22,7 @@ Output: `MD/<KEY>/issue/investigate.md`
    - Per line: worktree, its own prefix and `CUBRID_DATABASES`; build it yourself in the background (reuse if the branch head did not change).
    - The minimum released version is undecided: show the per-line table and let the user choose.
 
-`investigate.md` layout:
+`1_investigate.md` layout:
 
 ```
 ## 증상        one line

@@ -33,6 +33,6 @@ Field proposal (separate block at the end):
 | Planned Version(s) | lines to fix | agreed with user |
 | Fix Version/s | empty until merged (step 10) | |
 
-Attaching design.md / test.md to Jira is the user's call. If asked, convert `design.md` and `verify.md` to Jira markup drafts.
+Attaching `3_design.md` / `5_verify.md` to Jira is the user's call. If asked, convert `3_design.md` and `5_verify.md` to Jira markup drafts.
 
-Done when: `jira.txt` exists. Wait for the user to register it.
+Done when: `2_jira.txt` exists. Wait for the user to register it.

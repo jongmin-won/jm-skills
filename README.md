@@ -42,17 +42,17 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | 단계 | 하는 일 | 사람이 할 일 |
 |---|---|---|
 | 1 조사 | 재현, 원인, 다른 DBMS, 최초 발생 버전 | 결과 확인 |
-| 2 Jira | `jira.txt` 초안 | 읽고 고쳐서 등록 |
-| 3 설계 | 선택지, 위험한 변경이면 검증 계획, `verify.md` | 설계 합의 |
-| 4 구현 | 수정, 빌드, codestyle, `pr.md` | `반영` |
+| 2 Jira | `2_jira.txt` 초안 | 읽고 고쳐서 등록 |
+| 3 설계 | 선택지, 위험한 변경이면 검증 계획, `5_verify.md` | 설계 합의 |
+| 4 구현 | 수정, 빌드, codestyle, `4_pr.md` | `반영` |
 | 5 검증 | 자동 반복 검증, 최종 보고 | 보고 확인 후 `반영` |
 | 6 TC | 기존 TC 중복 확인, 초안, 세 빌드 실행 | `반영` |
 | 7 리뷰 요청 | Teams 문구 | Teams 에 올림 |
 | 8 리뷰 반영 | 지적 판정, 수정, 답글 초안 | `반영`, 답글 승인 |
-| 9 머지 | 리뷰어별 approve 확인, `squash.md` | 머지 |
+| 9 머지 | 리뷰어별 approve 확인, `9_squash.md` | 머지 |
 | 10 마무리 | Fix Version, QA 코멘트 초안 | Jira 반영 |
 
-산출물은 엔진 clone 의 `MD/<이슈키>/` 아래 `issue/`, `review/`, `tc-review/`, `backport-<버전>/`, `tmp/`(테스트 부산물) 로 나뉜다 (`.git/info/exclude` 에 `/MD/`). Jira 키 전에는 `MD/draft-<날짜>-<주제>/`.
+산출물은 엔진 clone 의 `MD/<이슈키>/` 아래 `issue/`, `review/`, `tc-review/`, `backport-<버전>/`, `tmp/{build,gh,run}/`(테스트 부산물) 로 나뉜다. 문서 이름 앞에 단계 번호를 붙여(`1_explain.md`, `4_comments.md` …) `ls` 순서가 읽는 순서이고, 가장 큰 번호가 최종본이다 (`.git/info/exclude` 에 `/MD/`). Jira 키 전에는 `MD/draft-<날짜>-<주제>/`.
 
 ### cubrid-pr-review (남의 PR 리뷰)
 
@@ -64,9 +64,9 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 
 | 단계 | 하는 일 | 사람이 할 일 |
 |---|---|---|
-| 1 설명 | `explain.md`, 흐름이 복잡하면 그림 페이지(claude.ai 아티팩트 링크) | 읽고 질문, "시작" |
-| 2 리뷰 | merge-base·head 순차 빌드, `verify.md`, 관점별 에이전트, 봇 판정, SQL 재현 | 없음 (자동) |
-| 3 보고 | `review.md`, 지적을 하나씩 같이 검토, 살아남은 것만 `comments.md` | 유지·삭제 결정, `올려줘`, approve |
+| 1 설명 | `1_explain.md`, 흐름이 복잡하면 그림 페이지(claude.ai 아티팩트 링크) | 읽고 질문, "시작" |
+| 2 리뷰 | merge-base·head 순차 빌드, `2_verify.md`, 관점별 에이전트, 봇 판정, SQL 재현 | 없음 (자동) |
+| 3 보고 | `3_report.md`, 지적을 하나씩 같이 검토, 살아남은 것만 `4_comments.md` | 유지·삭제 결정, `올려줘`, approve |
 
 - 라벨: `[결함]` SQL 재현만, `[제안]`, `[질문]`, `[성능저하]` release 측정 표 필수.
 - 초안 형식은 `skills/cubrid-pr-review/comment_format.md` 와 견본 `example_perf.md`.
@@ -81,7 +81,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | 1 파악 | 이슈(기존 explain 재사용), TC 종류, 이전 TC 대비 변경, 새 TC/answer 갱신 판별 | 확인 |
 | 2 룰북 | base 브랜치 룰북 항목별 대조 | 확인 |
 | 3 케이스 | 수정 전·후 엔진에서 실행(csql → CTP), 결함 재현/대조/경로 밖, 기존 TC 중복 | 확인 |
-| 4 보고 | 지적을 하나씩 같이 검토, 살아남은 것만 `comments.md` | `올려줘`, approve |
+| 4 보고 | 지적을 하나씩 같이 검토, 살아남은 것만 `4_comments.md` | `올려줘`, approve |
 
 - 본인 TC PR 이면 `cubrid-issue` 6단계로 간다. 공통 검사는 `skills/cubrid-tc-review/checks.md` 하나.
 
