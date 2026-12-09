@@ -45,9 +45,9 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 |---|---|---|---|
 | 1 | `steps/1_investigate.md` | one repro command shows the defect every run; cause at `file:line`; first bad line; other-DBMS comparison | report |
 | 2 | `steps/2_jira.md` | `2_jira.txt` draft exists | user registers |
-| 3 | `steps/3_design.md` | `3_design.md` (options, choice) and `5_verify.md` table exist | user agrees |
+| 3 | `steps/3_design.md` | `3_design.md` (options, choice, 3 consecutive passing review rounds) and `5_verify.md` table exist | user agrees |
 | 4 | `steps/4_implement.md` | code change builds (then step 5 starts) | commit+push+PR on "반영", usually after step 5 |
-| 5 | `steps/5_verify.md` | every `5_verify.md` row passes; final cross review finds nothing new | runs on its own; report at the end |
+| 5 | `steps/5_verify.md` | every `5_verify.md` row passes; 3 consecutive review rounds pass | runs on its own; report at the end |
 | 6 | `steps/6_tc.md` | TC draft (or skip reason) and three-build results exist | commit+push to TC branch on "반영" |
 | 7 | `steps/7_review_request.md` | `7_review_request.txt` exists | user posts on Teams |
 | 8 | `steps/8_review.md` | every comment judged, reply drafted | fix diff: "반영"; replies after approval |

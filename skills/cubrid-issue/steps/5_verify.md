@@ -22,9 +22,16 @@ Baseline (usually run):
 | Static analysis | C/C++ changes | changed files only (cppcheck, clang-tidy, whichever exists); if neither, skip and rely on CI cppcheck |
 | ASan+UBSan | memory/lifetime changes | separate build dir and prefix: `./build.sh -m debug -b <asan build dir> -p <scratch prefix> -c "-DCMAKE_C_FLAGS=-fsanitize=address,undefined -DCMAKE_CXX_FLAGS=-fsanitize=address,undefined" build` (no spaces inside a value: build.sh splits on spaces; not yet tried, check the compile line keeps the project flags), server conf `use_system_malloc=yes` |
 | gcov | new branches | `./build.sh -m coverage build`; were the changed lines executed |
-| Multi-lens agents | always | lenses: behavior equivalence, error paths and resources, query/privilege semantics, concurrency. Count by diff size: <50 lines 1 agent, 50–200 lines 2, >200 lines or storage/recovery 3. Finish with one cross review by a different model family if its CLI exists (`codex`, `gemini`), otherwise a fresh agent on another Claude model |
+| Review rounds | always | see "Review rounds" below |
 
 Add when the issue calls for it: TSan (locks, shared state), fault injection (recovery, error paths), SQLancer-style TLP/NoREC (optimizer results), valgrind (leaks). Do not run everything. Under `5_verify.md`, one line per tool: chosen or not, and why.
+
+## Review rounds
+
+- One round = at least 5 fresh agents on the final diff, each with a different lens: behavior equivalence with develop, error paths and resources, query/privilege semantics, bypass/attack, performance, concurrency when relevant. At least one runs on a different model family if its CLI exists (`codex`, `gemini`), otherwise on another Claude model.
+- Each agent gets the code and the spec, not your conclusion, and may run SQL on its own DB. Agents use tools that fit the issue (differential SQL, TLA+, ASan, valgrind, fault injection, random SQL vs develop).
+- A round passes when no agent finds a reproduced defect. A reproduced defect or regression vs develop: fix, re-run the affected rows, reset the count to 0. Unreproduced suspicions, trivial cleanups and legacy defects are recorded and still count.
+- Done after 3 consecutive passing rounds. Use fresh agents and vary the lenses each round. Record each round (agents, models, lenses, tools, findings) in `5_verify.md`.
 
 ## Rules
 
@@ -35,7 +42,7 @@ Add when the issue calls for it: TSan (locks, shared state), fault injection (re
 
 ## Stop rule
 
-Done when every `5_verify.md` row passes and the final cross review finds nothing new. On a defect: fix, re-run that row and the cross review.
+Done when every `5_verify.md` row passes and 3 consecutive review rounds pass. On a defect: fix, re-run that row, and restart the round count.
 For risky changes, follow the verification plan agreed in step 3's `3_design.md`. If a risk shows up that step 3 did not foresee, stop and discuss it.
 
 ## Final report
