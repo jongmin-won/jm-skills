@@ -33,6 +33,21 @@ Add when the issue calls for it: TSan (locks, shared state), fault injection (re
 - A round passes when no agent finds a reproduced defect. A reproduced defect or regression vs develop: fix, re-run the affected rows, reset the count to 0. Unreproduced suspicions, trivial cleanups and legacy defects are recorded and still count.
 - Done after 3 consecutive passing rounds. Use fresh agents and vary the lenses each round. Record each round (agents, models, lenses, tools, findings) in `5_verify.md`.
 
+### Keeping rounds running
+
+Rounds run unattended. Nothing in them may wait on the user.
+- Write one shared brief file per issue (spec, out-of-scope items, accepted changes, installs, rules) and give each agent its path, so a restarted or new agent starts from the same state.
+- Each agent works only in its own folder (`MD/<KEY>/tmp/run/rounds/<round><agent>/`) with its own DB names and `CUBRID_DATABASES`. Standalone mode unless the lens needs a server; then its own install copy and ports.
+- Agents clean up themselves without asking anyone: `cubrid deletedb` their DBs and delete large outputs at the end, keeping SQL and short summaries. They never touch other folders, never kill processes (own shells included), never start shared servers.
+- Before each round check `df -h` and `free -g`. Do not start a round with a build or measurement running, or when free memory or disk is low; never run two builds at once.
+- Agents never wait on anyone: no questions, no approval requests. Every command is non-interactive and bounded: `< /dev/null`, `timeout <sec>` on each csql or script, no foreground sleep. When blocked, an agent writes the blocker into its report and finishes.
+- Each agent appends a line to `<its folder>/progress.log` at each step and writes `<its folder>/DONE` (with its verdict) as its last action, after cleanup.
+- Long runs (builds, benchmarks, random SQL) go to background commands with their output in a file.
+- Watchdog: when a round starts, run `~/.claude/skills/cubrid-issue/scripts/round_watchdog.sh <rounds dir> <agent tags> -- 20` as a background command. It exits, and so wakes the main session, when all agents wrote DONE, when an agent's folder has had no file change for 20 minutes, or when free memory or disk is low. On each exit act, then start it again for the agents still running.
+- A stale or failed agent: read its `progress.log` and what it left. If its last command is hung, record it and start a fresh agent with the same lens and brief. Never kill CUBRID processes; stop servers only with cubrid utilities. Do not wait for the user.
+- After each round: read every report, record the round in `5_verify.md`, delete what the agents left behind that is not needed, append a `5 wip` line to `state.md` (round number, pass count, next lens set), then start the next round at once.
+- If the session is interrupted, resume from `state.md` and the round table; never restart the count unless a defect was fixed.
+
 ## Rules
 
 - Repeat nondeterministic results N times. For parallel, confirm workers > 1.
