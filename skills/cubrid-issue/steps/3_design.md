@@ -9,7 +9,7 @@ Output: `MD/<KEY>/issue/design.md`, `5_verify.md`, `tla/` if used
    - Add tools that fit the issue: TLA+ (below), other-DBMS comparison, a quick prototype or probe on a debug build.
    - A round passes when no agent finds a design flaw backed by SQL, a model counterexample or a code path. A real flaw: fix the design and reset the count to 0. Unreproduced suspicions and legacy defects are recorded and still count.
    - Done after 3 consecutive passing rounds. Record each round (agents, lenses, tools, findings) in `3_design.md`.
-   - Run them like the step 5 rounds ("Keeping rounds running" in `steps/5_verify.md`): shared brief file, own folder per agent, self-cleanup without asking, non-interactive bounded commands, progress.log and DONE per agent, the watchdog script, disk and memory check per round, restart stalled agents, a `3 wip` line in `state.md` per round.
+   - Run them like the step 5 rounds ("Keeping rounds running" in `steps/5_verify.md`): shared brief file with the same folder rules (builds and worktrees under `MD/<KEY>/tmp/`, code read only in the named worktrees), own folder per agent, self-cleanup without asking, non-interactive bounded commands, progress.log and DONE per agent, the watchdog script, disk and memory check per round, restart stalled agents, a `3 wip` line in `state.md` per round.
 4. Use TLA+ when concurrency, resource ownership or state transitions are the core.
    - Run `~/.claude/skills/cubrid-issue/scripts/check_tools.sh design` first. If java or the jar is missing, tell the user and ask before downloading. Models in `tla/`.
    - One mutant per claim: plugging in the pre-fix behavior must violate it. If not, the model cannot see that claim.

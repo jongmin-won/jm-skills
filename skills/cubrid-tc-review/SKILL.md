@@ -31,4 +31,4 @@ Folder: `MD/review/<KEY>/tc-review/` under the engine clone, byproducts in `MD/r
 - Do not repeat what existing reviewers (people and bots) already said.
 - Comment format: `~/.claude/skills/cubrid-pr-review/comment_format.md`.
 - Append `<step> done|wip <date> — <evidence>` to `MD/<KEY>/tc-review/state.md`.
-- Keep `MD/review/<KEY>/` and `~/github/wt_<KEY>_*` while the TC PR is open; delete them once it is merged or closed.
+- Keep `MD/review/<KEY>/` (worktrees in `tmp/wt/`) while the TC PR is open; remove its worktrees and delete it once the PR is merged or closed.

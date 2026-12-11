@@ -70,7 +70,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 
 - 라벨: `[결함]` SQL 재현만, `[제안]`, `[질문]`, `[성능저하]` release 측정 표 필수.
 - 초안 형식은 `skills/cubrid-pr-review/comment_format.md` 와 견본 `example_perf.md`.
-- PR 이 머지되거나 닫히면 `MD/review/<이슈키>/` 폴더와 worktree 를 지운다.
+- PR 이 머지되거나 닫히면 `MD/review/<이슈키>/` 폴더(안의 worktree `tmp/wt/` 포함)를 지운다.
 
 ### cubrid-tc-review (TC PR 리뷰)
 

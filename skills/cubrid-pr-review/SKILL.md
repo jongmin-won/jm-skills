@@ -28,4 +28,4 @@ Folder: `MD/review/<KEY>/engine-review/` under the engine clone (`<KEY>` = the P
 - Every finding is first reviewed with the user one by one. Only the drafts that survive are posted, and only when the user says "올려줘".
 - Build base and head yourself, each with its own prefix (build rules). Never touch `$CUBRID` for a review.
 - Append `<phase> done|wip <date> — <evidence>` to `MD/<KEY>/engine-review/state.md`.
-- Keep `MD/<KEY>/tmp/` and the worktrees `~/github/wt_<KEY>_*` for re-checks while the PR is open. Once the PR is merged or closed, stop the review's servers, delete them, the `pr<N>` branch and `MD/review/<KEY>/`.
+- Keep `MD/review/<KEY>/tmp/` (worktrees in `tmp/wt/`, installs in `tmp/build/`) for re-checks while the PR is open. Once the PR is merged or closed, stop the review's servers, remove its worktrees (`git worktree remove --force`), delete the `pr<N>` branch and `MD/review/<KEY>/`.

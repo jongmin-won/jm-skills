@@ -35,6 +35,7 @@ MD/<KEY>/                  the user's own issue in progress, under the engine cl
 ├── issue/                 cubrid-issue: 1_investigate.md, 2_jira.txt, 3_design.md, 4_pr.md, 5_verify.md, 6_tests/, 7_review_request.txt, 8_review.md, 9_squash.md, 10_qa_comment.txt
 ├── backport-<version>/    backport under the same key: 4_pr.md, 6_tests/, tc_pr.md
 └── tmp/
+    ├── wt/<purpose>/      git worktrees (dev, fix, tc, base, head, 114 ...)
     ├── build/             installs, build scripts and logs
     ├── gh/                raw copies: PR, comments, Jira JSON, diffs, rulebooks
     └── run/               agent folders, repro SQL, DBs, run outputs
@@ -60,7 +61,7 @@ MD/review/<KEY>/           someone else's PR
 - A second PR reviewed under the same key gets its own subfolder: `MD/review/<KEY>/engine-review/pr<N>/`, `tc-review/pr<N>/`.
 - Create a folder only when its first file is written. A backport with its own key gets its own `MD/<KEY>/`; note each key in the other's `state.md`.
 - Before starting step 1 of any skill, look for `MD/review/<KEY>/engine-review/1_explain.md` or `MD/<KEY>/issue/1_investigate.md` (or `MD/patch/<KEY>/issue/`) and reuse it instead of reading the issue again.
-- Worktrees stay outside MD: `~/github/wt_<KEY>_<purpose>` (a checkout inside the engine clone gets scanned by search and indexing, and `git clean -x` would take it).
+- Worktrees go in the task folder: `MD/<KEY>/tmp/wt/<purpose>` (`MD/review/<KEY>/tmp/wt/<purpose>` for reviews, `MD/patch/<KEY>/tmp/wt/<version>` for backports), created with `git worktree add <path>` from the clone of that repo. Tasks never share a worktree, and the agents of one task read the task's worktrees and write only in their own `tmp/run/` folders. Search code only inside the worktree path you mean (`rg`/Grep skip `MD/` through `.git/info/exclude`; never `grep -r` from the clone root). Never run `git clean -x` in the engine clone (it would delete `MD/`). Before deleting a task folder, run `git worktree remove --force <path>` for each of its worktrees (or `git worktree prune` afterwards) in each repo.
 - Session scratchpad: only throwaway scripts of the current session. Deliverables go to MD.
 - Overwrite drafts in place; no `_v2` files.
 - TC drafts go to `issue/6_tests/` first. Commit to a TC PR branch only when the user names it.
