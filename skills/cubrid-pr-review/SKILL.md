@@ -6,12 +6,12 @@ description: Use when asked to review someone else's CUBRID engine PR (CUBRID/cu
 # cubrid-pr-review
 
 Three phases. Read only the step file of the current phase. Talk to the user in Korean.
-Folder: `MD/<KEY>/review/` under the engine clone (`<KEY>` = the PR's CBRD key); byproducts in `MD/<KEY>/tmp/{build,gh,run}/`. Layout: rules/01-workflow, Output folders.
+Folder: `MD/review/<KEY>/engine-review/` under the engine clone (`<KEY>` = the PR's CBRD key); byproducts in `MD/review/<KEY>/tmp/{build,gh,run}/`. In this skill `MD/<KEY>/` means `MD/review/<KEY>/`. Layout: rules/01-workflow, Output folders.
 
 ## Entry
 
 1. `gh pr view <N> -R CUBRID/cubrid --json title,author,state,headRefOid,baseRefName`. If the author is the user (`gh api user --jq .login`), ask whether to run `cubrid-issue` step 5 or 8 instead, and wait.
-2. If `MD/<KEY>/review/state.md` or `3_report.md` exists, this is a re-check or a resume: read `steps/recheck.md`.
+2. If `MD/<KEY>/engine-review/state.md` or `3_report.md` exists, this is a re-check or a resume: read `steps/recheck.md`.
 3. Otherwise start phase 1.
 
 ## Phases
@@ -27,5 +27,5 @@ Folder: `MD/<KEY>/review/` under the engine clone (`<KEY>` = the PR's CBRD key);
 - Labels: SQL-reproduced → `[결함]`; unclear but worth changing → `[제안]`; genuine questions only → `[질문]`. Same results but slower than base, with a release-build measurement → `[성능저하]`. "It might..." is never `[결함]`; a counterexample costs more than it helps.
 - Every finding is first reviewed with the user one by one. Only the drafts that survive are posted, and only when the user says "올려줘".
 - Build base and head yourself, each with its own prefix (build rules). Never touch `$CUBRID` for a review.
-- Append `<phase> done|wip <date> — <evidence>` to `MD/<KEY>/review/state.md`.
-- Keep `MD/<KEY>/tmp/` and the worktrees `~/github/wt_<KEY>_*` for re-checks while the PR is open. Once the PR is merged or closed, stop the review's servers, delete them and the `pr<N>` branch, and keep `MD/<KEY>/review/`.
+- Append `<phase> done|wip <date> — <evidence>` to `MD/<KEY>/engine-review/state.md`.
+- Keep `MD/<KEY>/tmp/` and the worktrees `~/github/wt_<KEY>_*` for re-checks while the PR is open. Once the PR is merged or closed, stop the review's servers, delete them, the `pr<N>` branch and `MD/review/<KEY>/`.

@@ -5,7 +5,7 @@
 1. Scope: `gh pr view/diff <PR>`, the Jira issue, and the PR's existing comments (bots and people) first, to avoid duplicates.
 2. Baseline is the PR's merge-base, never an old fixed install. Worktrees for head and merge-base, each built with its own prefix (build rules).
 3. Run agents per lens in parallel: a repro agent (real csql, own DB name and `CUBRID_DATABASES`), code review agents (behavior equivalence, error paths and resources, query/privilege semantics, TC answer changes), and a verdict on each bot finding (right / wrong / unreproduced).
-4. Report `MD/<KEY>/review/3_report.md`: (1) defects reproduced in SQL (2) code-level suspicions, "소스 분석, 미재현" (3) bot verdicts (4) legacy defects also on base.
+4. Report `MD/review/<KEY>/engine-review/3_report.md`: (1) defects reproduced in SQL (2) code-level suspicions, "소스 분석, 미재현" (3) bot verdicts (4) legacy defects also on base.
 5. Posting and approve only after user approval.
 
 ## Line comment format

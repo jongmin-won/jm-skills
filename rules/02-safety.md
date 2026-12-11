@@ -18,10 +18,8 @@
 ## Deleting
 
 - The server is shared. When the disk fills, admins delete files by last-used date. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
-- Keep documents (`.md`, `.txt`, `.html`, TC drafts, saved diffs). Delete byproducts (`MD/<KEY>/tmp/`, `~/github/wt_<KEY>_*`):
-  - an issue: once every Planned Version is in Fix Version/s
-  - a review: once the PR is squash-merged or closed (check with `gh pr view <N> --json state`); until then keep it for re-checks
-  - in progress: keep, and report it with its size when cleaning up
+- Delete byproducts (`MD/<KEY>/tmp/`, `~/github/wt_<KEY>_*`) once develop is merged (the folder moves to `MD/patch/` with documents only). Delete a review's whole `MD/review/<KEY>/` and its worktrees once the PR is squash-merged or closed (check with `gh pr view <N> --json state`). Until then keep them for re-checks, and report them with their size when cleaning up.
+- Documents (`.md`, `.txt`, `.html`, TC drafts, saved diffs) stay until the whole folder is deleted (rules/01-workflow, Output folders).
 - Pure temp files (run outputs, scratch scripts, throwaway DBs): delete without asking.
 - Things that may still be needed (measurement env or worktree of a PR under review): do not delete. Explain why it may be needed and ask for approval.
 - Delete only the current task's artifacts. For other issues' folders or DBs, show a list with sizes and delete only what the user picks.
@@ -41,7 +39,7 @@
 - Build yourself when a test needs it, in the background (`run_in_background`), and say which mode and why. No code change, no build.
 - Never run two full builds at once (shared server: parallel debug builds once triggered the OOM killer, which kills the whole login session). Chain base and head builds in one background command, and check `free -g` first if other heavy jobs run.
 - Main clone: install into `$CUBRID` (`~/CUBRID`); overwriting it is fine. Follow `~/make_build_demodb.sh` if present (run with `bash`): `cubrid service stop` if the master runs, `./build.sh -t 64 -m <mode> -g ninja -p $CUBRID build`, then recreate demodb. Then check the binary's version string.
-- Worktrees (PR review base/head, release lines): each gets its own `-p <prefix>` and `CUBRID_DATABASES`, never `$CUBRID`.
+- Worktrees (PR review base/head, release lines): each gets its own `-p <prefix>` and `CUBRID_DATABASES`, never `$CUBRID`. The prefix goes under the task folder, `MD/<KEY>/tmp/build/<short name>` (`MD/review/<KEY>/tmp/build/` for reviews), never `~/CUBRID_*`, so the install goes away with the folder. Keep `<prefix>/var/CUBRID_SOCK/sp_<db>.soc` under 107 characters (PL socket limit). Worktrees themselves stay outside MD (`~/github/wt_<KEY>_<purpose>`).
 - If a build fails for an environment reason (missing tool, Perl module) or would take over another session's server, ask the user.
 - Measure performance on release. Release compiles asserts out, so run control-flow changes once on a debug build before committing.
 - Always pass a target to `./build.sh` (omitting it runs `all`, which wipes the install path). `build.sh install` may not update the runtime tree (`$CUBRID`); check the binary's version string before verifying.

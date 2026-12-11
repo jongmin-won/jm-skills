@@ -52,7 +52,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 | 9 머지 | 리뷰어별 approve 확인, `9_squash.md` | 머지 |
 | 10 마무리 | Fix Version, QA 코멘트 초안 | Jira 반영 |
 
-산출물은 엔진 clone 의 `MD/<이슈키>/` 아래 `issue/`, `review/`, `tc-review/`, `backport-<버전>/`, `tmp/{build,gh,run}/`(테스트 부산물) 로 나뉜다. 문서 이름 앞에 단계 번호를 붙여(`1_explain.md`, `4_comments.md` …) `ls` 순서가 읽는 순서이고, 가장 큰 번호가 최종본이다 (`.git/info/exclude` 에 `/MD/`). Jira 키 전에는 `MD/draft-<날짜>-<주제>/`.
+산출물은 엔진 clone 의 `MD/<이슈키>/` 아래 `issue/`, `backport-<버전>/`, `tmp/{build,gh,run}/`(테스트 부산물) 로 나뉜다. 문서 이름 앞에 단계 번호를 붙여(`1_explain.md`, `4_comments.md` …) `ls` 순서가 읽는 순서이고, 가장 큰 번호가 최종본이다 (`.git/info/exclude` 에 `/MD/`). Jira 키 전에는 `MD/draft/<날짜>-<주제>/`. develop 에 머지되고 백포트가 남으면 `MD/patch/<이슈키>/` 로 옮기고, 계획 버전이 모두 Fix 에 들어가면 폴더를 지운다. 남의 PR 리뷰는 `MD/review/<이슈키>/` 아래 `engine-review/`, `tc-review/` 에 두고 PR 이 머지되거나 닫히면 지운다.
 
 ### cubrid-pr-review (남의 PR 리뷰)
 
@@ -70,7 +70,7 @@ CUBRID 개발 작업(이슈 수정, PR 리뷰, TC)에서 Claude Code 가 따를 
 
 - 라벨: `[결함]` SQL 재현만, `[제안]`, `[질문]`, `[성능저하]` release 측정 표 필수.
 - 초안 형식은 `skills/cubrid-pr-review/comment_format.md` 와 견본 `example_perf.md`.
-- PR 이 머지되거나 닫히면 `MD/<이슈키>/tmp/` 와 worktree 는 지우고 `review/` 기록만 남긴다.
+- PR 이 머지되거나 닫히면 `MD/review/<이슈키>/` 폴더와 worktree 를 지운다.
 
 ### cubrid-tc-review (TC PR 리뷰)
 

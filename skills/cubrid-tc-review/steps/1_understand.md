@@ -1,6 +1,6 @@
 # 1 Understand
 
-1. Issue: if `MD/<KEY>/review/1_explain.md` or `MD/<KEY>/issue/1_investigate.md` exists, read it and skip the rest of this item. Otherwise read the Jira issue (REST): problem, fix, Planned/Fix versions, QA comments.
+1. Issue: if `MD/review/<KEY>/engine-review/1_explain.md` or the user's own `MD/<KEY>/issue/1_investigate.md` (or `MD/patch/<KEY>/issue/`) exists, read it and skip the rest of this item. Otherwise read the Jira issue (REST): problem, fix, Planned/Fix versions, QA comments.
 2. Engine PR: `gh pr diff <engine PR>`; what the fix compares or changes, in one or two lines.
 3. TC: category (sql, medium, sql_by_cci, shell), file paths, what each case checks.
 4. History: earlier TC PRs for the key, Jira QA comments on them, what this PR adds or fixes and why.

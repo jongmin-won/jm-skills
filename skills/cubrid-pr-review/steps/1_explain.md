@@ -1,6 +1,6 @@
 # 1 Explain
 
-Output: `MD/<KEY>/review/1_explain.md`, plus `MD/<KEY>/review/1_explain.html` when a picture helps. Never post either to GitHub or Jira.
+Output: `MD/<KEY>/engine-review/1_explain.md`, plus `MD/<KEY>/engine-review/1_explain.html` when a picture helps. Never post either to GitHub or Jira.
 Goal: the user, who has many issues and finds AI-written issue text hard to read, can say in their own words what this PR does.
 
 1. Read the Jira issue (REST), the PR body, the diff file list, and existing review comments.

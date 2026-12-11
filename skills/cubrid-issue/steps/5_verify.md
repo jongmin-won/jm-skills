@@ -36,7 +36,7 @@ Add when the issue calls for it: TSan (locks, shared state), fault injection (re
 ### Keeping rounds running
 
 Rounds run unattended. Nothing in them may wait on the user.
-- Write one shared brief file per issue (spec, out-of-scope items, accepted changes, installs, rules) and give each agent its path, so a restarted or new agent starts from the same state.
+- Write one shared brief file per issue (spec, out-of-scope items, accepted changes, installs, rules) and give each agent its path, so a restarted or new agent starts from the same state. The brief carries the folder rules for agents: builds install under `MD/<KEY>/tmp/build/<short name>` (never `~/CUBRID_*`), install copies, DBs and outputs stay in the agent's own folder, worktrees go to `~/github/wt_<KEY>_<purpose>`, and the agent deletes what it made before writing DONE.
 - Each agent works only in its own folder (`MD/<KEY>/tmp/run/rounds/<round><agent>/`) with its own DB names and `CUBRID_DATABASES`. Standalone mode unless the lens needs a server; then its own install copy and ports.
 - Agents clean up themselves without asking anyone: `cubrid deletedb` their DBs and delete large outputs at the end, keeping SQL and short summaries. They never touch other folders, never kill processes (own shells included), never start shared servers.
 - Before each round check `df -h` and `free -g`. Do not start a round with a build or measurement running, or when free memory or disk is low; never run two builds at once.

@@ -1,6 +1,6 @@
 # 3 Report
 
-Output: `MD/<KEY>/review/3_report.md` (everything) and `MD/<KEY>/review/4_comments.md` (only what will be posted). Updates after a re-check go into these two files as dated sections, never new files.
+Output: `MD/<KEY>/engine-review/3_report.md` (everything) and `MD/<KEY>/engine-review/4_comments.md` (only what will be posted). Updates after a re-check go into these two files as dated sections, never new files.
 
 `3_report.md` order:
 1. PR defects reproduced in SQL: script, head vs base output, build mode, conf.

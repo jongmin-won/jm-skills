@@ -14,7 +14,7 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 0. If the request is a review and the PR author is not the user (`gh api user --jq .login`), ask "<KEY> 는 <작성자> 님 PR #<N> 입니다. 리뷰 요청이시면 리뷰로 진행할까요?" and wait (review rules, 03-review). If it is the user's own PR, ask step 5 (no review comments yet) or step 8 (comments exist).
 1. Get the issue key (ask if missing). Issue folder: `MD/<KEY>/issue/` under the engine clone; create it when the first file is written (check `.git/info/exclude` has `/MD/`).
 2. Find where the issue stands, cheaply:
-   - `MD/<KEY>/issue/state.md` if it exists, and the file names in `MD/<KEY>/issue/`.
+   - `MD/<KEY>/issue/state.md` (or `MD/patch/<KEY>/issue/state.md`) if it exists, and the file names in that `issue/`.
    - Jira: status, assignee, Fix/Planned versions. If assigned to someone else, say so.
    - Engine PR: `gh pr list -R CUBRID/cubrid --search "<KEY> in:title" --state all --json number,state,headRefName`.
    - TC PRs: same search in `CUBRID/cubrid-testcases` and `CUBRID/cubrid-testcases-private-ex`, plus head branch `tc/pr-<engine PR>` (TC titles vary).

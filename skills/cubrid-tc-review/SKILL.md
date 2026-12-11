@@ -6,7 +6,7 @@ description: Use when asked to review a CUBRID TC PR (CUBRID/cubrid-testcases or
 # cubrid-tc-review
 
 Four steps. Read only the step file of the current step. Talk to the user in Korean.
-Folder: `MD/<KEY>/tc-review/` under the engine clone, byproducts in `MD/<KEY>/tmp/{build,gh,run}/` (rules/01-workflow, Output folders).
+Folder: `MD/review/<KEY>/tc-review/` under the engine clone, byproducts in `MD/review/<KEY>/tmp/{build,gh,run}/` (rules/01-workflow, Output folders). In this skill `MD/<KEY>/` means `MD/review/<KEY>/`.
 
 ## Entry
 
@@ -31,4 +31,4 @@ Folder: `MD/<KEY>/tc-review/` under the engine clone, byproducts in `MD/<KEY>/tm
 - Do not repeat what existing reviewers (people and bots) already said.
 - Comment format: `~/.claude/skills/cubrid-pr-review/comment_format.md`.
 - Append `<step> done|wip <date> — <evidence>` to `MD/<KEY>/tc-review/state.md`.
-- Keep `MD/<KEY>/tmp/` and `~/github/wt_<KEY>_*` while the TC PR is open; delete them once it is merged or closed.
+- Keep `MD/review/<KEY>/` and `~/github/wt_<KEY>_*` while the TC PR is open; delete them once it is merged or closed.
