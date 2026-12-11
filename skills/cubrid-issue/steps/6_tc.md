@@ -7,6 +7,6 @@
    - No `;` in header comments (CTP splits statements on it).
    - Never overwrite an existing answer with run output blindly; justify each changed line.
 4. Run on three builds as `checks.md` says: pre-fix (must fail), fix (the flakiness runs of `checks.md`), latest develop. For sql, also check `sql_by_cci`.
-5. Save the results table in `6_tests/`. On "반영", commit and push to `tc/pr-<engine PR>`.
+5. Save the results table in `6_tests/`. On "반영", commit and push to `tc/pr-<engine PR>`, then replace the bot's TC PR title ("Draft: TC changes for PR ...") and body with `tc_pr.md` (`gh pr edit --title --body-file`), and check both with `gh pr view`.
 
 Done when: TC draft (or skip reason) and the three-build results table exist.

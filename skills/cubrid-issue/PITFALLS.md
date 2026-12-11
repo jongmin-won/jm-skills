@@ -11,3 +11,4 @@ Mistakes and review findings from working issues. One line each, phrased as what
 - Bulk-deleting other issues' folders/DBs removed needed data (27826). Show the list and delete only what the user picks.
 - A "parallel" repro actually ran serially. Check workers in `SHOW TRACE`.
 - Do not change existing issue tags or intentional blank lines even when review flags them (27748).
+- On TC "반영" only the push was done and the bot title ("Draft: TC changes for PR ...") stayed (28814). Replace title and body from `tc_pr.md` and check with `gh pr view`.
