@@ -16,6 +16,7 @@ grep cubrid-testcases and private-ex (`git grep origin/develop`) for the same st
 
 Run only when the PR adds cases or changes statements or data. Labels, comments or header only: no run.
 - Pre-fix engine: the parent of the engine PR merge commit (or the PR merge-base if not merged). Post-fix: the engine PR head or merge commit; reuse an existing install of a later develop if it contains the fix (`git merge-base --is-ancestor`). Build in `~/github/wt_<KEY>_pre` with prefix `MD/<KEY>/tmp/build/pre`, sequentially, never two builds at once.
+- Build mode for TC runs (answers, CTP, flakiness, directory runs): `optdebug` (`./build.sh -m optdebug`), the mode CI uses (`gha-ci.yml`). It keeps asserts and runs much faster than `debug`. Use `debug` only when a step needs it (gdb), and reuse an existing release install only to confirm the output is the same.
 - sql and medium: csql SA first (`csql -S -u dba <db> -i <file>`, own `CUBRID_DATABASES` under `MD/<KEY>/tmp/run/`). If csql cannot reproduce it or the result does not match the answer or the PR's claim, run CTP. If the TC relies on CTP-only syntax (`$` binds, `--@queryplan`, holdcas, server-message), use CTP from the start. Medium TCs need the medium DB.
 - sql_by_cci: CTP `run_cci` when a `.answer_cci` exists or CCI output differs.
 - shell: run the TC script with the pkill-free CTP copy only (check any copy for `pkill`/`kill -9` first; `common/script/util_common.sh` still has `kill -9`).
