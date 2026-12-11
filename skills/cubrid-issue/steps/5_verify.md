@@ -28,9 +28,9 @@ Add when the issue calls for it: TSan (locks, shared state), fault injection (re
 
 ## Review rounds
 
-- One round = at least 5 fresh agents on the final diff, each with a different lens: behavior equivalence with develop, error paths and resources, query/privilege semantics, bypass/attack, performance, concurrency when relevant. At least one runs on a different model family if its CLI exists (`codex`, `gemini`), otherwise on another Claude model.
+- One round = at least 5 fresh agents on the final diff, each with a different lens: behavior equivalence with develop, error paths and resources, query/privilege semantics, bypass/attack, performance, concurrency when relevant, and same-transaction sequences with autocommit off (an earlier statement's state, revert, retry after a refusal, multi-statement or multi-pair forms). At least one runs on a different model family if its CLI exists (`codex`, `gemini`), otherwise on another Claude model.
 - Each agent gets the code and the spec, not your conclusion, and may run SQL on its own DB. Agents use tools that fit the issue (differential SQL, TLA+, ASan, valgrind, fault injection, random SQL vs develop).
-- A round passes when no agent finds a reproduced defect. A reproduced defect or regression vs develop: fix, re-run the affected rows, reset the count to 0. Unreproduced suspicions, trivial cleanups and legacy defects are recorded and still count.
+- A round passes when no agent finds a reproduced defect. A reproduced defect or regression vs develop: fix, re-run the affected rows, reset the count to 0. If the fix changes the agreed design, stop, agree it with the user, update `3_design.md`, run design rounds (step 3) again from 0, then re-run the `5_verify.md` rows and restart these rounds from 0. Unreproduced suspicions, trivial cleanups and legacy defects are recorded and still count.
 - Done after 3 consecutive passing rounds. Use fresh agents and vary the lenses each round. Record each round (agents, models, lenses, tools, findings) in `5_verify.md`.
 
 ### Keeping rounds running

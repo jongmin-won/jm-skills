@@ -27,6 +27,7 @@
   2. SQL that runs as is (setup, statement, `-- PR:` actual, `-- 기대:` expected, develop result if relevant, build mode and conf).
   3. Walk the code one logic step at a time: location (`file:line`), the code, what the repro values do at that step. Do not explain the whole cause up front; pause per step so the user can look and ask.
   - If SQL cannot reproduce it (race, crash, internal state), say so and give the closest observable (probe log, gdb backtrace, csql output).
+- Explain a cause in plain words first (what happens, in what order, why it fails), then the function names and file:line. A dense chain of internal names was not understood (28480).
 - Conclusion first, evidence in tables. Separate what was checked from what was inferred.
 - Report only results actually observed. List skipped checks with reasons.
 
