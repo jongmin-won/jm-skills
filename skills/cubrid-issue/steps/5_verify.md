@@ -49,6 +49,14 @@ Rounds run unattended. Nothing in them may wait on the user.
 - After each round: read every report, record the round in `5_verify.md`, delete what the agents left behind that is not needed, append a `5 wip` line to `state.md` (round number, pass count, next lens set), then start the next round at once.
 - If the session is interrupted, resume from `state.md` and the round table; never restart the count unless a defect was fixed.
 
+### Keeping token use down
+
+Each agent rereads large sources and the design, and its report comes back into the main context, so rounds use tokens fast.
+- Short reports: the agent writes its full findings to `<its folder>/findings.md` and returns only a verdict line, the defects and decisions needed (one or two lines each), and that file's path. The main session reads the file only for a defect or decision.
+- Models: run most round agents on Sonnet. Keep Opus for one or two lenses that need deep source tracing (control flow across files, memory lifetime, concurrency).
+- Fixes once per round: collect every finding and user decision of the round, then give them to one fix agent in one brief. Do not send follow-up fix requests for the same round.
+- Do not re-summarize a finished agent when its completion notice repeats its report.
+
 ## Rules
 
 - Repeat nondeterministic results N times. For parallel, confirm workers > 1.
