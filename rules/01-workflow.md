@@ -12,7 +12,7 @@ Detailed procedure lives in the `cubrid-issue` skill. This file keeps only the o
 | 6 | TC | first search existing TCs for the same scenario; if covered, name file and case and propose skipping; otherwise add on `tc/pr-<engine PR>` | `6_tests/` |
 | 7 | Review request | Teams | `7_review_request.txt` |
 | 8 | Apply review | fix, reply | `8_review.md` |
-| 9 | Merge | TC PR first, then engine PR | `9_squash.md` |
+| 9 | Merge | engine PR only; the merge-guard bot merges the TC PRs after it, close empty TC PRs | `9_squash.md` |
 | 10 | Close | Jira status, Fix Version/s, comment to QA (merged to develop, TCs added) | `10_qa_comment.txt` |
 
 ## Jira version fields
