@@ -29,7 +29,7 @@
 
 - After a code change, show a diff summary and wait. When the user says "반영": commit, push, and update the PR title and body to match. Small changes (review fixes, comment cleanup) too.
 - Opening a new PR: only when the user asks, as a draft by default. After that, "반영" keeps it updated.
-- Never merge. Squash merge title and body are drafts for the user.
+- Merge only when the user asks. Do not offer it or ask "머지할까요?". Draft the squash title and body first; when asked, squash-merge with them and `--match-head-commit <approved head>`.
 - If a wrong commit is not pushed yet, mention it can be undone with `git reset --soft HEAD~1`.
 - While the user is reviewing a draft (comment, body), hold the later steps (commit, push, post) and wait.
 - A CI `/run` comment is outward posting too: ask first.

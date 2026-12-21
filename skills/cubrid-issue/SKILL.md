@@ -51,13 +51,13 @@ Talk to the user in Korean. Drafts meant for Jira, Teams or GitHub are Korean.
 | 6 | `steps/6_tc.md` | TC draft (or skip reason) and three-build results exist | commit+push to TC branch on "반영" |
 | 7 | `steps/7_review_request.md` | `7_review_request.txt` exists | user posts on Teams |
 | 8 | `steps/8_review.md` | every comment judged, reply drafted | fix diff: "반영"; replies after approval |
-| 9 | `steps/9_merge.md` | per-reviewer approvals checked; `9_squash.md` exists | user merges |
+| 9 | `steps/9_merge.md` | per-reviewer approvals checked; `9_squash.md` exists | user merges, or asks me to |
 | 10 | `steps/10_close.md` | Jira change list and `10_qa_comment.txt` exist | user updates Jira |
 
 ## Always
 
 - "반영" = commit + push + update PR title/body. Wait for it after showing the diff.
-- Jira and squash merge: drafts only. Comments, approve, `/run`: after approval.
+- Jira: drafts only. Squash merge: only when the user asks, with the title and body of `9_squash.md`. Comments, approve, `/run`: after approval.
 - Build yourself when a test needs it (build rules); overwriting `$CUBRID` is fine.
 - No completion claim without running the proving command in this step and reading its output. If something was not run, say so.
 - When a reviewer finding or a mistake happens, propose one line for `PITFALLS.md`. Steps 5 and 8 read it.
