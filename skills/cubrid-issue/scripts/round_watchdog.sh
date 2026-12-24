@@ -29,7 +29,7 @@ while true; do
   done
   avail_gb=$(free -g | awk '/^Mem:/ {print $7}')
   disk_pct=$(df -P "$dir" | awk 'NR==2 {sub("%","",$5); print $5}')
-  if [ "$avail_gb" -lt 8 ] || [ "$disk_pct" -gt 90 ]; then
+  if [ "$avail_gb" -lt 25 ] || [ "$disk_pct" -gt 90 ]; then
     echo "LOW: mem available ${avail_gb}G, disk ${disk_pct}%"; exit 2
   fi
   if [ "$done_n" -eq "${#tags[@]}" ]; then echo "ALL DONE: ${tags[*]}"; exit 0; fi

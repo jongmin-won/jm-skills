@@ -15,6 +15,15 @@
 - CTP `shell/init_path/init.sh` runs `pkill cub` in `init` and `finish`, killing all of the user's CUBRID processes.
 - Run shell TCs only with a dedicated CTP copy with those two lines disabled. Check any new CTP copy for pkill/kill first.
 
+## Shared server load
+
+- Other people work on this server. One test must not take its memory, disk or CPU (12-24: a test java client read a 1.2 GB log into memory, grew to 9 GB twice, and the OOM killer took other processes).
+- Give every test process a memory limit: java `-Xmx512m` (TLC `-Xmx2g`), and `ulimit -v` or a size check for scripts that load files. Never read a whole log into memory: read its tail, and start a new log per test batch.
+- Before each batch check `free -g`: below 25 GB available (or swap nearly full) do not start, wait or stop your own work first. While it runs, a test client over 2 GB is a bug: stop it and find out why.
+- One heavy job at a time (build, measurement, model check, agent round), counted over all of this user's sessions.
+- Agents get these limits in their brief. When an agent or batch ends, check that nothing it started is left (`ps -u $USER`, processes whose cwd or exe is under the task folder), including waiting shells and stopped (`T`) processes.
+- Delete run outputs (DBs, installs, logs) when a round's report is written, not at the end of the issue. Keep the report, SQL and scripts.
+
 ## Deleting
 
 - The server is shared. When the disk fills, admins delete files by last-used date. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
