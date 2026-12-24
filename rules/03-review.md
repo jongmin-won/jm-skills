@@ -52,7 +52,7 @@ One finding per comment. Review body empty or one line. Korean.
 
 ## Repeated rounds for risky engine changes
 
-- `cubrid-issue` steps 3 and 5 always use rounds (at least 5 agents, done after 3 consecutive passes; see those step files).
+- `cubrid-issue` steps 3 and 5 always use rounds (at least 5 agents, done after 3 consecutive passes; see those step files). Large changes use the prototype track of step 3.
 - Storage/recovery-level risky changes: the stricter rule below. Ask before using it for PR reviews elsewhere.
 - One round = several fresh agents with different lenses (full static review, recovery/log/concurrency, random SQL vs develop, fault injection, TLA+, new-condition attacks). Round passes if none finds a problem.
 - Done after 10 consecutive passes. A reproduced defect or regression vs develop resets to 0. Unreproduced suspicions, trivial cleanups and legacy defects also in develop are recorded and still count.

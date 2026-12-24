@@ -40,6 +40,12 @@ Rounds run unattended. Nothing in them may wait on the user.
 - Each agent works only in its own folder (`MD/<KEY>/tmp/run/rounds/<round><agent>/`) with its own DB names and `CUBRID_DATABASES`. Standalone mode unless the lens needs a server; then its own install copy and ports.
 - Agents clean up themselves without asking anyone: `cubrid deletedb` their DBs and delete large outputs at the end, keeping SQL and short summaries. They never touch other folders, never kill processes (own shells included), never start shared servers.
 - Before each round check `df -h` and `free -g`. Do not start a round with a build or measurement running, or when free memory or disk is low; never run two builds at once.
+- The server is shared, so memory goes into every agent brief (rounds, prototypes, any long agent), word for word:
+  - Before each build, server start or test batch run `free -g`. Below 25 GB available, or swap nearly full, do not start: write it in `progress.log`, stop your own servers with the utilities and report.
+  - java `-Xmx512m`, TLC `-Xmx2g`, a size check before a script loads a file. Never read a whole log; read its tail.
+  - Check your own processes during a run (`ps -u $USER -o pid,rss,etime,args --sort=-rss`). A test client over 2 GB is a bug: end that client and find out why. `cub_*` processes are stopped only with the utilities.
+  - Do not run a build while a test or a measurement runs. At the end stop every server you started, check that nothing is left, and write the lowest available memory you saw in the report.
+- The lead checks `free -g` before starting an agent and at every progress check, and starts no second heavy agent while one builds or measures.
 - Agents never wait on anyone: no questions, no approval requests. Every command is non-interactive and bounded: `< /dev/null`, `timeout <sec>` on each csql or script, no foreground sleep. When blocked, an agent writes the blocker into its report and finishes.
 - Keep every agent tool call free of permission prompts, since one prompt stalls the round until the user answers: no shell function definitions, no `for`/`sed -i` loops, no nested quotes or braces (`${X:-{0\}}`) in a Bash call. Longer shell goes into a script written with the Write tool in the agent's own folder and runs as one `bash <file>`; config and model files are written with Write/Edit, not sed. Put this rule in the shared brief.
 - Each agent appends a line to `<its folder>/progress.log` at each step and writes `<its folder>/DONE` (with its verdict) as its last action, after cleanup.
