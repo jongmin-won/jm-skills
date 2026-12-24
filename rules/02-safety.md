@@ -20,15 +20,17 @@
 - Other people work on this server. One test must not take its memory, disk or CPU (12-24: a test java client read a 1.2 GB log into memory, grew to 9 GB twice, and the OOM killer took other processes).
 - Give every test process a memory limit: java `-Xmx512m` (TLC `-Xmx2g`), and `ulimit -v` or a size check for scripts that load files. Never read a whole log into memory: read its tail, and start a new log per test batch.
 - Before each batch check `free -g`: below 25 GB available (or swap nearly full) do not start, wait or stop your own work first. While it runs, a test client over 2 GB is a bug: stop it and find out why.
-- One heavy job at a time (build, measurement, model check, agent round), counted over all of this user's sessions.
+- One heavy job at a time (build, measurement, model check, agent round), counted over all of this user's sessions. This is the default. When it is slow, the user may allow more for a while. Do not loosen it on your own, and even then run one build at a time and measure performance alone.
+- From 2027-01-02 the user's 3 containers on the shared server share one cap: 64 GB memory (`/tmp` included), 8 GB swap, 650 GB disk (home and core dumps). Going over kills the user's own processes or fails writes, and 64 GB is not guaranteed when the whole server is short. One container cannot see the other two, so check its own use too (`/sys/fs/cgroup/memory.current`, which includes file cache).
 - Agents get these limits in their brief. When an agent or batch ends, check that nothing it started is left (`ps -u $USER`, processes whose cwd or exe is under the task folder), including waiting shells and stopped (`T`) processes.
 - Delete run outputs (DBs, installs, logs) when a round's report is written, not at the end of the issue. Keep the report, SQL and scripts.
 
 ## Deleting
 
-- The server is shared. When the disk fills, admins delete files by last-used date. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
+- The server is shared. Until 2027-01-01 admins delete files by last-used date when the disk fills. From 2027-01-02 nothing is cleaned up for us: no idle server, orphan process, core dump or temp file. After a test, delete this task's unneeded artifacts (test DBs, install copies, build trees, worktrees, run outputs) right away, and report what was kept, why, and its size (`du -sh`).
 - Delete byproducts (`MD/<KEY>/tmp/`: worktrees, installs, runs) once develop is merged (the folder moves to `MD/patch/` with documents only, plus the `tmp/wt/<version>` and `tmp/build/<version>` of backports still in progress). Delete a review's whole `MD/review/<KEY>/`, its worktrees included, once the PR is squash-merged or closed (check with `gh pr view <N> --json state`). Until then keep them for re-checks, and report them with their size when cleaning up.
 - Documents (`.md`, `.txt`, `.html`, TC drafts, saved diffs) stay until the whole folder is deleted (rules/01-workflow, Output folders).
+- Core dumps go to `/var/crash`. When a round ends, list the ones this task made (time, `file <core>` for the executable), keep a backtrace in the report if it matters, then delete them. Cores of unknown origin: show the list and ask.
 - Pure temp files (run outputs, scratch scripts, throwaway DBs): delete without asking.
 - Things that may still be needed (measurement env or worktree of a PR under review): do not delete. Explain why it may be needed and ask for approval.
 - Delete only the current task's artifacts. For other issues' folders or DBs, show a list with sizes and delete only what the user picks.
